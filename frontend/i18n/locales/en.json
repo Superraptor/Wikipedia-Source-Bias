@@ -104,7 +104,15 @@
     "fixOnWikidata": "Fix on Wikidata ({id})",
     "noWikidataItem": "no Wikidata item matched",
     "reportHere": "report here",
-    "visitSource": "Visit source: {url}"
+    "visitSource": "Visit source: {url}",
+    "columnLanguage": "Language",
+    "groupToggle": "Group by publisher",
+    "grouped": "{publishers} publishers · {count} references",
+    "groupCount": "{count} references",
+    "mixed": "mixed",
+    "mixedValues": "Differs between the references of this publisher: {values}",
+    "groupReferences": "References from this publisher",
+    "showAllRefs": "Ungrouped view: one row per reference"
   },
   "lean": {
     "left": "Left",
@@ -481,5 +489,21 @@
     "headline": "Analysis in progress — partial results",
     "headlineCounted": "Analysis in progress — {done} of {total} sources",
     "caveat": "Every reference in the article is being analysed. The figures below are still moving and are not final."
+  },
+  "language": {
+    "English": "English",
+    "French": "French",
+    "German": "German",
+    "Spanish": "Spanish",
+    "Italian": "Italian",
+    "Portuguese": "Portuguese",
+    "Russian": "Russian",
+    "Japanese": "Japanese",
+    "Chinese": "Chinese",
+    "unknown": "Undetermined",
+    "note": {
+      "default": "No signal: neither the domain nor the URL indicated a language, so none is claimed.",
+      "unknown": "This analysis predates language provenance, so how the language was reached is not recorded."
+    }
   }
 }

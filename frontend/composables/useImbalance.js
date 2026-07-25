@@ -66,13 +66,22 @@ export function detectImbalance(analysis) {
   }
 
   // Cross-language dependence: dominant source language vs the edition's own.
+  //
+  // Computed over the sources whose language is actually KNOWN. The analyzer
+  // used to call every unreadable domain "English"; now it says "unknown", and
+  // an unknown bucket large enough to top the ranking would otherwise produce
+  // "this article depends on unknown-language sources" -- a coverage problem
+  // wearing a language finding's clothes. Coverage is reported above; this
+  // stays a statement about languages we identified.
   const edition = editionLanguage(analysis?.page_url);
   const langs = agg.language_distribution || {};
-  const total = Object.values(langs).reduce((a, v) => a + (v?.count || 0), 0);
+  const known = Object.entries(langs).filter(
+    ([k, v]) => v && typeof v.count === "number" && !isUnmapped(k),
+  );
+  const total = known.reduce((a, [, v]) => a + v.count, 0);
   if (edition && total >= MIN_SOURCES) {
     let top = null;
-    for (const [k, v] of Object.entries(langs)) {
-      if (!v || typeof v.count !== "number") continue;
+    for (const [k, v] of known) {
       if (!top || v.count > top.count) top = { key: k, count: v.count };
     }
     if (top && top.key !== edition) {

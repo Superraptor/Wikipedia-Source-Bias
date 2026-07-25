@@ -104,7 +104,15 @@
     "fixOnWikidata": "Corriger sur Wikidata ({id})",
     "noWikidataItem": "aucun élément Wikidata associé",
     "reportHere": "signaler ici",
-    "visitSource": "Consulter la source : {url}"
+    "visitSource": "Consulter la source : {url}",
+    "columnLanguage": "Langue",
+    "groupToggle": "Regrouper par éditeur",
+    "grouped": "{publishers} éditeurs · {count} références",
+    "groupCount": "{count} références",
+    "mixed": "variable",
+    "mixedValues": "Diffère selon les références de cet éditeur : {values}",
+    "groupReferences": "Références de cet éditeur",
+    "showAllRefs": "Vue dégroupée : une ligne par référence"
   },
   "lean": {
     "left": "Gauche",
@@ -481,5 +489,21 @@
     "headline": "Analyse en cours — résultats partiels",
     "headlineCounted": "Analyse en cours — {done} sources sur {total}",
     "caveat": "Toutes les références de l'article sont analysées. Les chiffres ci-dessous évoluent encore et ne sont pas définitifs."
+  },
+  "language": {
+    "English": "Anglais",
+    "French": "Français",
+    "German": "Allemand",
+    "Spanish": "Espagnol",
+    "Italian": "Italien",
+    "Portuguese": "Portugais",
+    "Russian": "Russe",
+    "Japanese": "Japonais",
+    "Chinese": "Chinois",
+    "unknown": "Indéterminée",
+    "note": {
+      "default": "Aucun signal : ni le domaine ni l'URL n'indiquaient de langue, donc aucune n'est affirmée.",
+      "unknown": "Cette analyse est antérieure au suivi de provenance de la langue : la manière dont elle a été obtenue n'est pas enregistrée."
+    }
   }
 }

@@ -100,6 +100,42 @@ export function reliabilityLabel(level, t) {
 }
 
 /**
+ * Language names arrive from the analyzer in English ("French", "Chinese").
+ * Translated through `language.*`, falling back to the backend's own name when
+ * the catalogue does not know it — the same rule as regions, and for the same
+ * reason: vue-i18n returns the key on a miss, so a blind lookup would print
+ * "language.Swedish" on screen.
+ */
+export function languageLabel(value, t) {
+  if (value == null || value === "" || String(value).toLowerCase() === "unknown") {
+    return t("language.unknown");
+  }
+  const key = `language.${value}`;
+  const translated = t(key);
+  return translated === key ? value : translated;
+}
+
+/**
+ * `language_source` says how the analyzer arrived at that language: the
+ * curated domain table, the ccTLD, a path marker, or nothing at all.
+ *
+ * "default" is the one that matters. It means no signal was found and English
+ * was assumed — 2858 of the 7500 sources in the analysed corpus — and showing
+ * that as a plain "English" would pass an assumption off as a measurement.
+ * Returns a sentence for the cases worth explaining, "" for the rest.
+ */
+export function languageNote(source, t) {
+  if (source === "default") return t("language.note.default");
+  if (source === "unknown" || source == null) return t("language.note.unknown");
+  return "";
+}
+
+/** True when the language is an assumption rather than a signal. */
+export function isAssumedLanguage(source) {
+  return source === "default" || source === "unknown" || source == null;
+}
+
+/**
  * Renders `geography.note` — `{ code, params }` since the backend stopped
  * emitting a French sentence. Pre-i18n payloads carry a plain string, which is
  * shown as-is rather than dropped.

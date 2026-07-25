@@ -28,6 +28,33 @@ describe("detectImbalance (conservative)", () => {
     expect(findings).toEqual([]);
   });
 
+  // The analyzer used to label every unreadable domain "English"; it now says
+  // "unknown". A large unknown bucket is a coverage problem, and must not be
+  // reported as dependence on an "unknown language".
+  it("never reports 'unknown' as the dominant source language", () => {
+    const { findings } = detectImbalance(make(fr, {
+      language_distribution: {
+        unknown: { count: 7, percentage: 70 },
+        French: { count: 3, percentage: 30 },
+      },
+    }));
+    expect(findings.find((f) => f.dimension === "language")).toBeUndefined();
+  });
+
+  it("measures cross-language dependence over the languages it identified", () => {
+    // 4 English vs 1 French among the KNOWN languages is 80%, over the
+    // threshold — the 5 unplaceable sources neither create nor mask it.
+    const { findings } = detectImbalance(make(fr, {
+      language_distribution: {
+        unknown: { count: 5, percentage: 50 },
+        English: { count: 4, percentage: 40 },
+        French: { count: 1, percentage: 10 },
+      },
+    }));
+    const lang = findings.find((f) => f.dimension === "language");
+    expect(lang).toMatchObject({ key: "English", pct: 80 });
+  });
+
   it("flags a French article sourced overwhelmingly in English", () => {
     const { findings } = detectImbalance(make(fr, {
       language_distribution: { English: { count: 8, percentage: 80 }, French: { count: 2, percentage: 20 } },

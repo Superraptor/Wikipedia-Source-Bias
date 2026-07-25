@@ -209,6 +209,10 @@ def _norm_source(s):
         "domain": domain,
         "source_type": s.get("source_type", "web_source"),
         "language": s.get("language", "unknown"),
+        # Analyses cached before this field existed have no provenance for
+        # their language, and "we don't know how we got it" is closer to the
+        # truth than claiming it was detected.
+        "language_source": s.get("language_source") or "unknown",
         "geography": geography,
         "political_leaning": s.get("political_leaning", "unknown"),
         # Who says so. None means nobody attributed it, which the UI must show

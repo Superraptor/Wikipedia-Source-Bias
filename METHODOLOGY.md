@@ -92,7 +92,28 @@ saying it is an estimate.
 > the publication's own name (e.g. "La-Croix.com"), which the classifier may
 > treat as a person.
 
-## 6. Language and readability
+## 6. Source language
+
+Guessed from the curated domain table, then the ccTLD, then a path or subdomain
+marker (`/fr/`, `de.`). Each source reports **which of those produced the
+answer**, and the sources table renders an assumed language differently from a
+detected one.
+
+When none of them fires, the language is `unknown`. It used to be `English`,
+which was not a claim about the source but about our own failure to read it —
+2858 of the 7500 sources in the analysed corpus, all counted into the English
+share of the language distribution this tool reports. Removing that default cut
+the measured English share on that corpus from 2858 sources to 889: roughly two
+thirds of the "English" sources had never been identified as English at all.
+
+Cross-language dependence is measured over the sources whose language *was*
+identified; a large `unknown` bucket is reported as a coverage problem, not as
+dependence on an unknown language.
+
+> **Caveat.** This is a guess from the address, not from the text. A `.fr`
+> domain publishing in English is read as French.
+
+## 7. Language markers and readability
 
 Lexicon-based scoring of citation text: subjectivity, sensationalism, loaded
 words, and an opinion flag, plus Flesch reading-ease where the page body could
@@ -105,13 +126,13 @@ lexical path.
 > a date — a very short sample. Coverage counts are reported alongside the
 > averages; a metric derived from a handful of sources is labelled as such.
 
-## 7. Identifiers
+## 8. Identifiers
 
 DOIs are resolved through Crossref, ISBNs through Wikidata and Google Books,
 OCLC numbers through WorldCat, to recover publisher and country for book and
 journal citations that have no useful domain.
 
-## 8. Politeness and caching
+## 9. Politeness and caching
 
 All outbound requests pass through a shared per-host rate limiter, so raising
 concurrency never raises the rate any single service sees. `Retry-After` on a
@@ -119,7 +140,7 @@ concurrency never raises the rate any single service sees. `Retry-After` on a
 name inference) are cached — in JSON files for the CLI, in MariaDB for the
 deployed tool, so the workers share one cache instead of each re-querying.
 
-## 9. What this tool cannot tell you
+## 10. What this tool cannot tell you
 
 - **Citation counts are not influence.** One citation in a lead paragraph and
   one in a footnote count the same.
