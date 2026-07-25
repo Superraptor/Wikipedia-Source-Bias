@@ -33,17 +33,32 @@ Tried in order, first hit wins:
 | Order | Signal | Nature |
 |---|---|---|
 | 1 | Curated domain database (`heuristics_data.py`) | Editorial, hand-maintained |
-| 2 | Country-code TLD (`.fr` → France, `.de` → Germany) | Sourced (Wikidata P78), 73 curated overrides |
+| 2 | Country-code TLD (`.fr` → France, `.de` → Germany) | Sourced (Wikidata P78), 5 stated overrides |
 | 3 | Wikidata publisher country (P17 / P495 on the publisher item) | Sourced |
 
 The TLD table is imported from Wikidata's P78 ("top-level Internet domain")
 rather than written by us, and cached as a committed snapshot so an analysis
-never waits on a query service and stays reproducible offline. The 73
-hand-written entries are kept as a seed that overrides the import, and the
-suffixes we refuse to import — ccTLDs sold worldwide as vanity domains, where
-`.io` would claim the Chagos Archipelago and `.tv` Tuvalu — are published under
-`tld_snapshot.skipped_generic` at `/api/reference`, because refusing to map
-something is a judgement too. Regenerate with:
+never waits on a query service and stays reproducible offline.
+
+**Who a ccTLD belongs to.** IANA delegates a ccTLD to the holder of the
+matching ISO 3166-1 alpha-2 code, so that is the rule, not a guess: only
+entities holding a code (P297) are eligible, which is what keeps `.google`,
+`.sncf`, `.scot` and `.bayern` out of a table of countries. Dissolved states
+(P576) and micronations are excluded, and where several holders remain the one
+whose code *is* the suffix wins. That leaves no unresolved ambiguity across 248
+suffixes; anything that did stay ambiguous would be dropped rather than
+guessed, and reported.
+
+Five suffixes are stated by us rather than imported, each for a reason given in
+the code: `.cn` and `.nl`, where Wikidata's label ("People's Republic of
+China", "Kingdom of the Netherlands") is not the country vocabulary the rest of
+the pipeline uses, and `.gov`/`.edu`/`.mil`, which Wikidata does not model as
+belonging to a country at all.
+
+The suffixes we refuse to import — ccTLDs sold worldwide as vanity domains,
+where `.io` would claim the Chagos Archipelago and `.tv` Tuvalu — are published
+under `tld_snapshot.refused_generic_use` at `/api/reference`, because refusing
+to map something is a judgement too. Regenerate with:
 
 ```
 python -m wikipedia_sources_bias.tld_geography --refresh

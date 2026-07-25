@@ -455,12 +455,12 @@ def api_reference():
     which region. A tool that audits sourcing should not hide its own.
     """
     from wikipedia_sources_bias.heuristics_data import (
-        DOMAIN_BIAS_DATABASE, TLD_GEOGRAPHY_MAP,
+        DOMAIN_BIAS_DATABASE, TLD_GEOGRAPHY_OVERRIDES,
     )
     from wikipedia_sources_bias import tld_geography
     from analyzer import REGION_MAP
 
-    seed = set(TLD_GEOGRAPHY_MAP)
+    overridden = set(TLD_GEOGRAPHY_OVERRIDES)
     return jsonify({
         "method_version": METHOD_VERSION,
         "tld_data_version": tld_geography.data_version(),
@@ -472,14 +472,15 @@ def api_reference():
         "curated_domains": {
             k: dict(v) for k, v in sorted(DOMAIN_BIAS_DATABASE.items())
         },
-        # `origin` distinguishes what we assert from what Wikidata does. The
-        # suffixes we deliberately refuse to import are listed under
-        # tld_snapshot.skipped_generic, so that judgement is public too.
+        # `origin` distinguishes what we assert from what Wikidata does. Five
+        # rows are ours; the rest are imported. What we deliberately refuse to
+        # import is listed under tld_snapshot.refused_generic_use, so that
+        # judgement is public too.
         "tld_to_country": {
             k: {
                 "country": v[0],
                 "region": v[1],
-                "origin": "curated" if k in seed else "wikidata:P78",
+                "origin": "override" if k in overridden else "wikidata:P78",
             }
             for k, v in sorted(tld_geography.get_tld_geography().items())
         },

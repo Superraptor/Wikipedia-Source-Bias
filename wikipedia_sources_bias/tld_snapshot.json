@@ -4,6 +4,10 @@
       "Andorra",
       "Europe"
     ],
+    ".ae": [
+      "United Arab Emirates",
+      "Middle East"
+    ],
     ".af": [
       "Afghanistan",
       "Asia"
@@ -23,6 +27,22 @@
     ".ao": [
       "Angola",
       "Africa"
+    ],
+    ".ar": [
+      "Argentina",
+      "South America"
+    ],
+    ".as": [
+      "American Samoa",
+      "Oceania"
+    ],
+    ".at": [
+      "Austria",
+      "Europe"
+    ],
+    ".au": [
+      "Australia",
+      "Oceania"
     ],
     ".aw": [
       "Aruba",
@@ -44,6 +64,10 @@
       "Bangladesh",
       "Asia"
     ],
+    ".be": [
+      "Belgium",
+      "Europe"
+    ],
     ".bf": [
       "Burkina Faso",
       "Africa"
@@ -64,12 +88,28 @@
       "Benin",
       "Africa"
     ],
+    ".bl": [
+      "Saint Barthélemy",
+      "North America"
+    ],
+    ".bm": [
+      "Bermuda",
+      "North America"
+    ],
     ".bn": [
       "Brunei",
       "Asia"
     ],
     ".bo": [
       "Bolivia",
+      "South America"
+    ],
+    ".bq": [
+      "Caribbean Netherlands",
+      "North America"
+    ],
+    ".br": [
+      "Brazil",
       "South America"
     ],
     ".bs": [
@@ -92,6 +132,10 @@
       "Belize",
       "North America"
     ],
+    ".ca": [
+      "Canada",
+      "North America"
+    ],
     ".cd": [
       "Democratic Republic of the Congo",
       "Africa"
@@ -99,6 +143,10 @@
     ".cg": [
       "Republic of the Congo",
       "Africa"
+    ],
+    ".ch": [
+      "Switzerland",
+      "Europe"
     ],
     ".ci": [
       "Ivory Coast",
@@ -108,9 +156,17 @@
       "Cook Islands",
       "Oceania"
     ],
+    ".cl": [
+      "Chile",
+      "South America"
+    ],
     ".cm": [
       "Cameroon",
       "Africa"
+    ],
+    ".co": [
+      "Colombia",
+      "South America"
     ],
     ".cr": [
       "Costa Rica",
@@ -128,21 +184,29 @@
       "Curaçao",
       "North America"
     ],
+    ".cx": [
+      "Christmas Island",
+      "Asia"
+    ],
     ".cy": [
       "Cyprus",
-      "Europe"
-    ],
-    ".cymru": [
-      "Wales",
       "Europe"
     ],
     ".cz": [
       "Czech Republic",
       "Europe"
     ],
+    ".de": [
+      "Germany",
+      "Europe"
+    ],
     ".dj": [
       "Djibouti",
       "Africa"
+    ],
+    ".dk": [
+      "Denmark",
+      "Europe"
     ],
     ".dm": [
       "Dominica",
@@ -164,20 +228,44 @@
       "Estonia",
       "Europe"
     ],
+    ".eg": [
+      "Egypt",
+      "Africa"
+    ],
     ".er": [
       "Eritrea",
       "Africa"
+    ],
+    ".es": [
+      "Spain",
+      "Europe"
     ],
     ".et": [
       "Ethiopia",
       "Africa"
     ],
+    ".eu": [
+      "European Union",
+      "Europe"
+    ],
+    ".fi": [
+      "Finland",
+      "Europe"
+    ],
     ".fj": [
       "Fiji",
       "Oceania"
     ],
+    ".fk": [
+      "Falkland Islands",
+      "South America"
+    ],
     ".fo": [
       "Faroe Islands",
+      "Europe"
+    ],
+    ".fr": [
+      "France",
       "Europe"
     ],
     ".gd": [
@@ -187,6 +275,10 @@
     ".ge": [
       "Georgia",
       "Europe"
+    ],
+    ".gf": [
+      "French Guiana",
+      "South America"
     ],
     ".gh": [
       "Ghana",
@@ -204,9 +296,25 @@
       "Guinea",
       "Africa"
     ],
+    ".gp": [
+      "Guadeloupe",
+      "North America"
+    ],
+    ".gr": [
+      "Greece",
+      "Europe"
+    ],
+    ".gs": [
+      "South Georgia and the South Sandwich Islands",
+      "South America"
+    ],
     ".gt": [
       "Guatemala",
       "North America"
+    ],
+    ".gu": [
+      "Guam",
+      "Oceania"
     ],
     ".gw": [
       "Guinea-Bissau",
@@ -215,6 +323,10 @@
     ".gy": [
       "Guyana",
       "South America"
+    ],
+    ".hk": [
+      "Hong Kong",
+      "Asia"
     ],
     ".hn": [
       "Honduras",
@@ -232,6 +344,22 @@
       "Hungary",
       "Europe"
     ],
+    ".id": [
+      "Indonesia",
+      "Asia"
+    ],
+    ".ie": [
+      "Ireland",
+      "Europe"
+    ],
+    ".il": [
+      "Israel",
+      "Middle East"
+    ],
+    ".in": [
+      "India",
+      "Asia"
+    ],
     ".iq": [
       "Iraq",
       "Middle East"
@@ -244,6 +372,14 @@
       "Iceland",
       "Europe"
     ],
+    ".it": [
+      "Italy",
+      "Europe"
+    ],
+    ".je": [
+      "Jersey",
+      "Europe"
+    ],
     ".jm": [
       "Jamaica",
       "North America"
@@ -251,6 +387,14 @@
     ".jo": [
       "Jordan",
       "Middle East"
+    ],
+    ".jp": [
+      "Japan",
+      "Asia"
+    ],
+    ".ke": [
+      "Kenya",
+      "Africa"
     ],
     ".kg": [
       "Kyrgyzstan",
@@ -276,9 +420,17 @@
       "North Korea",
       "Asia"
     ],
+    ".kr": [
+      "South Korea",
+      "Asia"
+    ],
     ".kw": [
       "Kuwait",
       "Middle East"
+    ],
+    ".ky": [
+      "Cayman Islands",
+      "North America"
     ],
     ".kz": [
       "Kazakhstan",
@@ -336,6 +488,14 @@
       "Moldova",
       "Europe"
     ],
+    ".me": [
+      "Montenegro",
+      "Europe"
+    ],
+    ".mf": [
+      "Saint-Martin",
+      "North America"
+    ],
     ".mg": [
       "Madagascar",
       "Africa"
@@ -356,9 +516,25 @@
       "Mongolia",
       "Asia"
     ],
+    ".mo": [
+      "Macau",
+      "Asia"
+    ],
+    ".mp": [
+      "Northern Mariana Islands",
+      "Oceania"
+    ],
+    ".mq": [
+      "Martinique",
+      "North America"
+    ],
     ".mr": [
       "Mauritania",
       "Africa"
+    ],
+    ".ms": [
+      "Montserrat",
+      "North America"
     ],
     ".mt": [
       "Malta",
@@ -376,6 +552,14 @@
       "Malawi",
       "Africa"
     ],
+    ".mx": [
+      "Mexico",
+      "North America"
+    ],
+    ".my": [
+      "Malaysia",
+      "Asia"
+    ],
     ".mz": [
       "Mozambique",
       "Africa"
@@ -384,13 +568,29 @@
       "Namibia",
       "Africa"
     ],
+    ".nc": [
+      "New Caledonia",
+      "Oceania"
+    ],
     ".ne": [
       "Niger",
+      "Africa"
+    ],
+    ".nf": [
+      "Norfolk Island",
+      "Oceania"
+    ],
+    ".ng": [
+      "Nigeria",
       "Africa"
     ],
     ".ni": [
       "Nicaragua",
       "North America"
+    ],
+    ".no": [
+      "Norway",
+      "Europe"
     ],
     ".np": [
       "Nepal",
@@ -398,6 +598,10 @@
     ],
     ".nr": [
       "Nauru",
+      "Oceania"
+    ],
+    ".nz": [
+      "New Zealand",
       "Oceania"
     ],
     ".om": [
@@ -408,13 +612,49 @@
       "Panama",
       "North America"
     ],
+    ".pe": [
+      "Peru",
+      "South America"
+    ],
+    ".pf": [
+      "French Polynesia",
+      "Oceania"
+    ],
     ".pg": [
       "Papua New Guinea",
       "Oceania"
     ],
+    ".ph": [
+      "Philippines",
+      "Asia"
+    ],
+    ".pk": [
+      "Pakistan",
+      "Asia"
+    ],
+    ".pl": [
+      "Poland",
+      "Europe"
+    ],
+    ".pm": [
+      "Saint Pierre and Miquelon",
+      "North America"
+    ],
+    ".pn": [
+      "Pitcairn Islands",
+      "Oceania"
+    ],
+    ".pr": [
+      "Puerto Rico",
+      "North America"
+    ],
     ".ps": [
       "Palestine",
       "Middle East"
+    ],
+    ".pt": [
+      "Portugal",
+      "Europe"
     ],
     ".pw": [
       "Palau",
@@ -428,6 +668,10 @@
       "Qatar",
       "Middle East"
     ],
+    ".re": [
+      "Réunion",
+      "Africa"
+    ],
     ".ro": [
       "Romania",
       "Europe"
@@ -436,9 +680,17 @@
       "Serbia",
       "Europe"
     ],
+    ".ru": [
+      "Russia",
+      "Europe"
+    ],
     ".rw": [
       "Rwanda",
       "Africa"
+    ],
+    ".sa": [
+      "Saudi Arabia",
+      "Middle East"
     ],
     ".sb": [
       "Solomon Islands",
@@ -448,16 +700,24 @@
       "Seychelles",
       "Africa"
     ],
-    ".scot": [
-      "Scotland",
-      "Europe"
-    ],
     ".sd": [
       "Sudan",
       "Africa"
     ],
+    ".se": [
+      "Sweden",
+      "Europe"
+    ],
+    ".sg": [
+      "Singapore",
+      "Asia"
+    ],
     ".si": [
       "Slovenia",
+      "Europe"
+    ],
+    ".sj": [
+      "Svalbard and Jan Mayen",
       "Europe"
     ],
     ".sk": [
@@ -512,13 +772,25 @@
       "Eswatini",
       "Africa"
     ],
+    ".tc": [
+      "Turks and Caicos Islands",
+      "North America"
+    ],
     ".td": [
       "Chad",
+      "Africa"
+    ],
+    ".tf": [
+      "French Southern and Antarctic Lands",
       "Africa"
     ],
     ".tg": [
       "Togo",
       "Africa"
+    ],
+    ".th": [
+      "Thailand",
+      "Asia"
     ],
     ".tj": [
       "Tajikistan",
@@ -536,17 +808,41 @@
       "Tunisia",
       "Africa"
     ],
+    ".tr": [
+      "Turkey",
+      "Middle East"
+    ],
     ".tt": [
       "Trinidad and Tobago",
       "North America"
+    ],
+    ".tw": [
+      "Taiwan",
+      "Asia"
     ],
     ".tz": [
       "Tanzania",
       "Africa"
     ],
+    ".ua": [
+      "Ukraine",
+      "Europe"
+    ],
     ".ug": [
       "Uganda",
       "Africa"
+    ],
+    ".uk": [
+      "United Kingdom",
+      "Europe"
+    ],
+    ".um": [
+      "United States Minor Outlying Islands",
+      "North America"
+    ],
+    ".us": [
+      "United States",
+      "North America"
     ],
     ".uy": [
       "Uruguay",
@@ -564,17 +860,41 @@
       "Saint Vincent and the Grenadines",
       "North America"
     ],
+    ".ve": [
+      "Venezuela",
+      "South America"
+    ],
+    ".vg": [
+      "British Virgin Islands",
+      "North America"
+    ],
+    ".vi": [
+      "United States Virgin Islands",
+      "North America"
+    ],
+    ".vn": [
+      "Vietnam",
+      "Asia"
+    ],
     ".vu": [
       "Vanuatu",
       "Oceania"
     ],
-    ".wales": [
-      "Wales",
-      "Europe"
+    ".wf": [
+      "Wallis and Futuna",
+      "Oceania"
     ],
     ".ye": [
       "Yemen",
       "Middle East"
+    ],
+    ".yt": [
+      "Mayotte",
+      "Africa"
+    ],
+    ".za": [
+      "South Africa",
+      "Africa"
     ],
     ".zm": [
       "Zambia",
@@ -588,20 +908,34 @@
   "meta": {
     "ambiguous": {},
     "endpoint": "https://query.wikidata.org/sparql",
-    "fetched_at": "2026-07-25T14:10:58Z",
-    "imported": 146,
-    "query_sha256": "403cfa3500d2",
-    "seed_entries": 73,
-    "skipped_generic": [
+    "fetched_at": "2026-07-25T15:03:52Z",
+    "imported": 226,
+    "no_region_on_wikidata": [
+      ".ac",
+      ".aq",
+      ".ax",
+      ".bv",
+      ".hm"
+    ],
+    "overrides": 5,
+    "query_sha256": "6801ad7c219f",
+    "refused_generic_use": [
+      ".ai",
+      ".cc",
       ".cf",
       ".fm",
       ".ga",
+      ".gg",
       ".gl",
       ".gq",
+      ".im",
+      ".io",
       ".ly",
       ".ml",
       ".nu",
+      ".sh",
       ".st",
+      ".tk",
       ".to",
       ".tv",
       ".ws"
