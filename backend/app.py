@@ -457,10 +457,13 @@ def api_reference():
     from wikipedia_sources_bias.heuristics_data import (
         DOMAIN_BIAS_DATABASE, TLD_GEOGRAPHY_MAP,
     )
+    from wikipedia_sources_bias import tld_geography
     from analyzer import REGION_MAP
 
+    seed = set(TLD_GEOGRAPHY_MAP)
     return jsonify({
         "method_version": METHOD_VERSION,
+        "tld_data_version": tld_geography.data_version(),
         "note": (
             "The curated domain table deliberately asserts NO political "
             "leaning. Leaning comes only from Wikidata (P1387) or Media "
@@ -469,10 +472,18 @@ def api_reference():
         "curated_domains": {
             k: dict(v) for k, v in sorted(DOMAIN_BIAS_DATABASE.items())
         },
+        # `origin` distinguishes what we assert from what Wikidata does. The
+        # suffixes we deliberately refuse to import are listed under
+        # tld_snapshot.skipped_generic, so that judgement is public too.
         "tld_to_country": {
-            k: {"country": v[0], "region": v[1]}
-            for k, v in sorted(TLD_GEOGRAPHY_MAP.items())
+            k: {
+                "country": v[0],
+                "region": v[1],
+                "origin": "curated" if k in seed else "wikidata:P78",
+            }
+            for k, v in sorted(tld_geography.get_tld_geography().items())
         },
+        "tld_snapshot": tld_geography.snapshot_meta(),
         "country_to_region": dict(sorted(REGION_MAP.items())),
     })
 

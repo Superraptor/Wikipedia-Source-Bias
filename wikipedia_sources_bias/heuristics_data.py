@@ -635,6 +635,13 @@ for entry in DOMAIN_BIAS_DATABASE.values():
     entry.pop("reliability", None)
 
 # TLD & ccTLD Mappings for Fallback Geography
+#
+# This is now the SEED, not the whole table. `tld_geography.py` overlays it on
+# a snapshot imported from Wikidata (P78, "top-level Internet domain") and the
+# seed wins every conflict, so nothing below changes meaning -- but a suffix
+# absent from it no longer means "Unknown". Read that module before adding a
+# row here: unless you are overriding Wikidata on purpose, the fact belongs
+# upstream on the country's Wikidata item, where it is CC0 and everyone gets it.
 TLD_GEOGRAPHY_MAP: dict[str, tuple[str, str]] = {
     # Supranational and multi-part TLDs that real citations use. ".eu" was
     # absent, so politico.eu had no country signal at all.

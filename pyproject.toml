@@ -42,6 +42,13 @@ wikipedia-sources-bias = "wikipedia_sources_bias.cli:main"
 [tool.setuptools]
 packages = ["wikipedia_sources_bias"]
 
+# The TLD -> country snapshot imported from Wikidata is data the analyzer
+# cannot run correctly without. Without this it is dropped by `pip install .`,
+# and the Toolforge image would silently fall back to the 73 curated suffixes
+# while a checkout resolved 219 -- the same code, two different answers.
+[tool.setuptools.package-data]
+wikipedia_sources_bias = ["tld_snapshot.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests", "backend/tests"]
 pythonpath = [".", "backend"]

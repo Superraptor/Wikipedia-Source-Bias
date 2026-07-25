@@ -332,4 +332,8 @@ def normalize_analysis(raw):
         "page_id": raw.get("page_id"),
         "revision_permalink": raw.get("revision_permalink"),
         "method_version": raw.get("method_version"),
+        # The TLD -> country table is imported from Wikidata and cached, so it
+        # is data the code hash cannot see. It moves independently of
+        # method_version and has to be reported independently.
+        "tld_data_version": raw.get("tld_data_version"),
     }

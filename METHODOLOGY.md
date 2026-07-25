@@ -33,8 +33,25 @@ Tried in order, first hit wins:
 | Order | Signal | Nature |
 |---|---|---|
 | 1 | Curated domain database (`heuristics_data.py`) | Editorial, hand-maintained |
-| 2 | Country-code TLD (`.fr` → France, `.de` → Germany) | Heuristic |
+| 2 | Country-code TLD (`.fr` → France, `.de` → Germany) | Sourced (Wikidata P78), 73 curated overrides |
 | 3 | Wikidata publisher country (P17 / P495 on the publisher item) | Sourced |
+
+The TLD table is imported from Wikidata's P78 ("top-level Internet domain")
+rather than written by us, and cached as a committed snapshot so an analysis
+never waits on a query service and stays reproducible offline. The 73
+hand-written entries are kept as a seed that overrides the import, and the
+suffixes we refuse to import — ccTLDs sold worldwide as vanity domains, where
+`.io` would claim the Chagos Archipelago and `.tv` Tuvalu — are published under
+`tld_snapshot.skipped_generic` at `/api/reference`, because refusing to map
+something is a judgement too. Regenerate with:
+
+```
+python -m wikipedia_sources_bias.tld_geography --refresh
+```
+
+Results carry a `tld_data_version` alongside `method_version`: the table is
+data the code hash cannot see, and two checkouts holding different snapshots
+are not comparable even when the code is identical.
 
 The **region** (Europe, Americas, Asia, Africa, Oceania) is derived from the
 country via a lookup table.
