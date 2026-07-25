@@ -66,3 +66,29 @@ def test_a_failing_source_still_propagates():
         assert "boom" in str(e)
     else:
         raise AssertionError("the failure should have propagated")
+
+
+def test_progress_never_exceeds_the_total():
+    """A 13-source article reported "17/13": the driver read len(sources) while
+    _collect was appending to it, so finished work was counted twice."""
+    total = 8
+    pending = [(i, f"u{i}") for i in range(1, total + 1)]
+    collected = []
+    reported = []
+
+    results, next_index, completed = {}, pending[0][0], 0
+    resumed_count = len(collected)          # captured ONCE, as in analysis.py
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures = {pool.submit(lambda i=i: i, i): i for i, _ in pending}
+        for future in as_completed(futures):
+            index = futures[future]
+            results[index] = future.result()
+            completed += 1
+            reported.append(resumed_count + completed)
+            while next_index in results:
+                collected.append(results.pop(next_index))
+                next_index += 1
+
+    assert max(reported) == total, f"progress overshot: {reported}"
+    assert reported == sorted(reported), "progress must be monotonic"
+    assert len(collected) == total

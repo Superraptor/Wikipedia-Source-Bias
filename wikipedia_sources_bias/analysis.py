@@ -3163,6 +3163,11 @@ def analyze_page(
         results_by_index = {}
         next_index = pending_items[0][0]
         completed = 0
+        # Sources already present from a resumed run. Captured ONCE: reading
+        # len(sources) inside the loop double-counts, because _collect appends
+        # to it while `completed` is also incrementing -- which is how a
+        # 13-source article reported "17/13".
+        resumed_count = len(sources)
         with ThreadPoolExecutor(max_workers=workers) as pool:
             futures = {pool.submit(_process_one, i, u): i for i, u in pending_items}
             for future in as_completed(futures):
@@ -3173,7 +3178,7 @@ def analyze_page(
                 completed += 1
                 if progress_cb is not None:
                     try:
-                        progress_cb("sources", len(sources) + completed, total)
+                        progress_cb("sources", resumed_count + completed, total)
                     except Exception:
                         pass
                 while next_index in results_by_index:
