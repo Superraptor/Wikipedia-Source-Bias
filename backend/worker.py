@@ -16,6 +16,7 @@ import time
 import config
 from cache import Cache
 from runner import run_analysis, AnalysisUnavailable
+from analyzer import normalize_analysis
 from wikipedia_sources_bias.analysis import ArticleNotFound
 
 def _rss_mb():
@@ -46,6 +47,10 @@ STALE_MINUTES = 10
 
 # Minimum gap between progress writes for one analysis.
 PROGRESS_EVERY_SECONDS = 5
+
+# Minimum gap between published partial snapshots. Higher than the progress
+# interval because each one compresses and stores the whole result so far.
+PARTIAL_EVERY_SECONDS = 20
 
 # Warn well before the 1Gi container limit, so a growth trend is visible in the
 # logs rather than arriving as an OOMKilled email.
@@ -159,8 +164,26 @@ def main():
             except Exception:
                 pass
 
+        last_partial = [0.0]
+
+        def publish_partial(raw):
+            """Store an in-progress snapshot so the UI can render it.
+
+            Throttled: the analyser checkpoints every CHECKPOINT_EVERY sources,
+            and compressing a growing multi-megabyte payload each time would
+            cost more than the analysis itself.
+            """
+            now = time.monotonic()
+            if now - last_partial[0] < PARTIAL_EVERY_SECONDS:
+                return
+            last_partial[0] = now
+            try:
+                cache.set_partial(url, normalize_analysis(raw))
+            except Exception as e:
+                log(f"  could not publish partial result: {e}")
+
         try:
-            result = run_analysis(url, progress_cb=report)
+            result = run_analysis(url, progress_cb=report, partial_cb=publish_partial)
         except ArticleNotFound as e:
             log(f"  NOT FOUND after {time.monotonic() - started:.1f}s: {e}")
             globals()["_current_url"] = None

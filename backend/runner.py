@@ -37,12 +37,29 @@ def _load_analyzer():
         return mock_analysis
 
 
-def run_analysis(url, progress_cb=None):
+# Analyse EVERY reference, not the first 10. A partial corpus makes the whole
+# point of the tool unreliable: "87% French sources" means nothing if it was
+# measured on an arbitrary tenth of the bibliography, and which tenth depends
+# on reference order. The cost is handled elsewhere -- results are published
+# progressively via partial_cb, so a long analysis renders as it goes.
+MAX_SOURCES = None  # None = all references
+
+
+def run_analysis(url, progress_cb=None, partial_cb=None):
+    """Run an analysis over ALL of an article's references.
+
+    progress_cb(stage, done, total) and partial_cb(raw_result) are optional.
+    Both are passed through to the analyser when it supports them; the demo
+    mock does not, hence the TypeError fallbacks.
+    """
     analyze = _load_analyzer()
-    if progress_cb is None:
-        return normalize_analysis(analyze(url))
+    kwargs = {"max_sources": MAX_SOURCES}
+    if progress_cb is not None:
+        kwargs["progress_cb"] = progress_cb
+    if partial_cb is not None:
+        kwargs["partial_cb"] = partial_cb
     try:
-        raw = analyze(url, progress_cb=progress_cb)
+        raw = analyze(url, **kwargs)
     except TypeError:
         # The demo mock takes only a url.
         raw = analyze(url)

@@ -73,7 +73,10 @@ export function useAnalysis(options = {}) {
           // tell a long analysis from a dead one.
           state.value = {
             status: "pending",
-            data: null,
+            // Results analysed SO FAR. Every reference is analysed now, which
+            // takes minutes on a large article, so the dashboard renders
+            // progressively instead of blocking on a spinner.
+            data: payload.partial ?? null,
             error: null,
             errorKey: null,
             progress: {

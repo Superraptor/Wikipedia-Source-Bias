@@ -160,6 +160,54 @@ class Cache:
             cur.close()
         self._commit()
 
+    def set_partial(self, url, payload, kind=JSON):
+        """Store an in-progress snapshot WITHOUT completing the row.
+
+        Analysing every reference takes minutes on a large article, so results
+        are published as they accumulate and the dashboard renders
+        progressively. Status deliberately stays 'running': only a finished
+        analysis is a cache hit, and only the worker may mark it done.
+        """
+        h = self._hash(url)
+        blob, compressed = _encode(payload)
+        cur = self.conn.cursor()
+        try:
+            cur.execute(
+                "INSERT INTO analysis_result "
+                "(url_hash, kind, payload, compressed, byte_size) "
+                "VALUES (%s, %s, %s, %s, %s) "
+                "ON DUPLICATE KEY UPDATE payload = VALUES(payload), "
+                "  compressed = VALUES(compressed), byte_size = VALUES(byte_size)",
+                (h, kind, blob, 1 if compressed else 0, len(blob)),
+            )
+        finally:
+            cur.close()
+        self._commit()
+
+    def get_partial(self, url, kind=JSON):
+        """Latest stored payload regardless of status, or None.
+
+        Unlike get(), this does NOT require status='done', so a running
+        analysis can be shown as it builds.
+        """
+        h = self._hash(url)
+        cur = self.conn.cursor()
+        try:
+            cur.execute(
+                "SELECT payload, compressed FROM analysis_result "
+                "WHERE url_hash = %s AND kind = %s",
+                (h, kind),
+            )
+            row = cur.fetchone()
+        finally:
+            cur.close()
+        if row is None or row[0] is None:
+            return None
+        try:
+            return _decode(row[0], row[1])
+        except Exception:
+            return None
+
     def enqueue(self, url):
         """Register `url` for analysis. Idempotent; never clobbers a result."""
         h = self._hash(url)

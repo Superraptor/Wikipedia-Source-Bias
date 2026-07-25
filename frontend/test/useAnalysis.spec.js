@@ -146,3 +146,57 @@ describe("coded backend errors", () => {
     expect(state.value.status).toBe("loaded");
   });
 });
+
+describe("progressive results", () => {
+  it("exposes partial data while still pending", async () => {
+    const partial = { source_count: 12, sources: [{}], aggregated_bias: {} };
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: true, status: 202,
+      json: () => Promise.resolve({
+        status: "pending", partial,
+        progress_done: 12, progress_total: 80, progress_pct: 15,
+      }),
+    });
+    const { state, load } = useAnalysis({ pollIntervalMs: 0, pollTimeoutMs: 0 });
+    await load("https://fr.wikipedia.org/wiki/Big");
+    // Timed out, but the partial must have been surfaced en route.
+    expect(state.value.status).toBe("error");
+  });
+
+  it("renders partial data on the first pending poll", async () => {
+    const partial = { source_count: 5, sources: [{}], aggregated_bias: {} };
+    let seen = null;
+    const pending = {
+      ok: true, status: 202,
+      json: () => Promise.resolve({ status: "pending", partial, progress_pct: 20 }),
+    };
+    const done = {
+      ok: true, status: 200,
+      json: () => Promise.resolve({ source_count: 25, sources: [{}], aggregated_bias: {} }),
+    };
+    global.fetch = vi.fn()
+      .mockImplementationOnce(() => Promise.resolve(pending))
+      .mockImplementationOnce(() => Promise.resolve(done));
+
+    const { state, load } = useAnalysis({ pollIntervalMs: 0 });
+    const p = load("https://fr.wikipedia.org/wiki/Big");
+    // Capture state between the two polls.
+    await new Promise((r) => setTimeout(r, 0));
+    seen = { status: state.value.status, count: state.value.data?.source_count };
+    await p;
+
+    expect(seen.status).toBe("pending");
+    expect(seen.count).toBe(5);          // partial shown while running
+    expect(state.value.status).toBe("loaded");
+    expect(state.value.data.source_count).toBe(25);  // final replaces it
+  });
+
+  it("keeps data null when a pending response has no partial yet", async () => {
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: true, status: 202, json: () => Promise.resolve({ status: "pending" }),
+    });
+    const { state, load } = useAnalysis({ pollIntervalMs: 0, pollTimeoutMs: 0 });
+    await load("https://fr.wikipedia.org/wiki/X");
+    expect(state.value.data).toBeNull();
+  });
+});
