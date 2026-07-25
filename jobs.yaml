@@ -12,12 +12,13 @@
   image: tool-wikibias-analyzer/tool-wikibias-analyzer:latest
   command: worker
   continuous: true
-  # Replicas parallelise ACROSS articles; WSB_SOURCE_CONCURRENCY parallelises
-  # within one, which is what actually helps a single large article. Two rather
-  # than three: idle workers were measured at ~21Mi, so a third was reserving
-  # 1Gi of quota to do nothing. claim_next() guards on status='pending', so
-  # parallel workers never collide.
-  replicas: 2
+  # ONE replica. Toolforge is a not-for-profit shared grant, so an idle
+  # reservation is real waste, not accounting slack. A second replica only
+  # parallelises ACROSS articles; within a single article the win comes from
+  # WSB_SOURCE_CONCURRENCY, which is unaffected. Measured idle usage is ~72Mi
+  # against a 512Mi reservation, so the second replica was holding half a
+  # gigabyte to do nothing most of the time.
+  replicas: 1
   # Kept at 1Gi despite idling at ~21Mi. This is the one place headroom is
   # genuinely needed: a large article holds every source profile in memory and
   # the checkpoint serialises the whole growing result, and a worker running at

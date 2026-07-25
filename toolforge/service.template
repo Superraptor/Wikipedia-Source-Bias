@@ -6,12 +6,17 @@ mount: none
 # The web tier only reads from ToolsDB and serves static files. Measured at
 # ~72Mi, so 256Mi is already ~3.5x headroom. It previously reserved 2Gi --
 # a quarter of the whole namespace quota -- for nothing.
+# Measured at ~79Mi steady. Kept at 256Mi rather than trimmed further because
+# the web tier decompresses multi-megabyte analysis payloads, and an OOM here
+# takes the public site down -- the wrong place to be aggressive.
 mem: 256Mi
-# I/O-bound and almost idle: 2-3 millicores observed.
+# Measured at 1-3 millicores: this pod serves static files and reads ToolsDB.
+# 500m reserved ~250x what it uses; 200m still leaves generous burst room for
+# request handling.
 # Must be a Kubernetes quantity: "0.5" is REJECTED here (unlike jobs.yaml,
 # which accepts it), and the whole template is then silently ignored -- which
 # is why earlier sizing changes appeared to do nothing.
-cpu: 500m
+cpu: 200m
 
 # ONE replica. A second was only ever a way to survive a rollout, and the
 # rollout does not need it: with replicas=1, maxSurge 25% rounds UP to 1 while
