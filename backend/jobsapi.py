@@ -125,7 +125,7 @@ def running_analysis_jobs() -> int:
                if isinstance(j, dict) and str(j.get("name", "")).startswith(JOB_PREFIX))
 
 
-def spawn_analysis(url: str) -> tuple[bool, str]:
+def spawn_analysis(url: str, check_capacity: bool = True) -> tuple[bool, str]:
     """Start a one-off job to analyse `url`. Returns (started, detail).
 
     Best-effort by design: the queue row is already persisted, so a failure
@@ -135,9 +135,10 @@ def spawn_analysis(url: str) -> tuple[bool, str]:
     if not available():
         return False, unavailable_reason() or "jobs API unavailable"
 
-    in_flight = running_analysis_jobs()
-    if in_flight >= MAX_CONCURRENT_JOBS:
-        return False, f"at capacity ({in_flight}/{MAX_CONCURRENT_JOBS} analysis jobs)"
+    if check_capacity:
+        in_flight = running_analysis_jobs()
+        if in_flight >= MAX_CONCURRENT_JOBS:
+            return False, f"at capacity ({in_flight}/{MAX_CONCURRENT_JOBS} analysis jobs)"
 
     name = job_name_for(url)
     payload = {

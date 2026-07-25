@@ -1,11 +1,12 @@
 # Webservice configuration. Copy to $HOME/service.template on the tool account;
 # `toolforge webservice start|restart` then picks these up with no flags.
 type: buildservice
-# NFS is mounted for ONE reason: the tool's x509 client certificate lives in
-# $TOOL_DATA_DIR/.toolskube, and the web tier needs it to start analysis jobs
-# through the Toolforge API. jobsapi.py copies it off NFS once at startup, so
-# no request ever touches shared storage.
-mount: all
+# NO shared storage in the web tier, deliberately. The x509 client certificate
+# in $TOOL_DATA_DIR/.toolskube is a non-revocable, full-namespace credential
+# (secrets read/write, pods/exec -- see toolforge/SCALE-TO-ZERO.md), and this
+# is the one process exposed to the internet. Job spawning lives in the
+# dispatcher, which accepts no inbound traffic.
+mount: none
 
 # The web tier only reads from ToolsDB and serves static files. Measured at
 # ~72Mi, so 256Mi is already ~3.5x headroom. It previously reserved 2Gi --

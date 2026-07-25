@@ -227,6 +227,25 @@ class Cache:
             cur.close()
         self._commit()
 
+    def pending_urls(self, limit=10):
+        """Pending page URLs, oldest first, WITHOUT claiming them.
+
+        The dispatcher uses this to decide how many jobs to spawn; claiming
+        stays with the workers themselves (claim_next), whose status guard is
+        what makes parallel claims safe.
+        """
+        cur = self.conn.cursor()
+        try:
+            cur.execute(
+                "SELECT page_url FROM analysis_cache "
+                "WHERE status = 'pending' ORDER BY created_at LIMIT %s",
+                (int(limit),),
+            )
+            rows = cur.fetchall()
+        finally:
+            cur.close()
+        return [r[0] for r in rows]
+
     # -- worker path -----------------------------------------------------
 
     def claim_next(self):

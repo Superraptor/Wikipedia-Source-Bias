@@ -37,26 +37,3 @@ def test_concurrency_ceiling_is_below_the_toolforge_quota():
     every external service sees."""
     assert 1 <= jobsapi.MAX_CONCURRENT_JOBS <= 8
     assert int(jobsapi.PER_JOB_SOURCE_CONCURRENCY) <= 6
-
-
-def test_enqueue_still_succeeds_when_spawning_fails(monkeypatch):
-    """A failed spawn must never turn a successful enqueue into an error --
-    the sweeper cron will pick the work up."""
-    import app as appmod
-
-    class FakeCache:
-        def __init__(self): self.enqueued = []
-        def get(self, url, **k): return None
-        def status_of(self, url): return (None, None)
-        def enqueue(self, url): self.enqueued.append(url)
-
-    fake = FakeCache()
-    monkeypatch.setattr("app.get_cache", lambda: fake)
-    monkeypatch.setattr("app.SYNC_ANALYSIS", False)
-    monkeypatch.setattr("app.jobsapi.spawn_analysis",
-                        lambda url: (_ for _ in ()).throw(RuntimeError("api down")))
-    appmod.app.config["TESTING"] = True
-    with appmod.app.test_client() as c:
-        resp = c.get("/api/analyze?url=https://fr.wikipedia.org/wiki/X")
-    assert resp.status_code == 202
-    assert fake.enqueued == ["https://fr.wikipedia.org/wiki/X"]

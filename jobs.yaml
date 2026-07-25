@@ -7,24 +7,27 @@
 # Build-service images have file logging disabled, so read output with
 # `toolforge jobs logs <name> -f` rather than looking for .out/.err on NFS.
 ---
-# SAFETY NET, not the main path.
+# The ONLY permanent pod besides the webservice, and deliberately tiny.
 #
-# Analyses normally run as one-off jobs started by the web tier the moment an
-# article is queued (backend/jobsapi.py), so nothing is reserved while the
-# tool is idle. This sweeper exists only for work those jobs missed -- a spawn
-# that failed, a pod killed mid-run, or a row requeued by the stale sweep.
+# It polls the queue (one indexed SELECT every few seconds) and starts a
+# one-off analysis job per pending article, up to jobsapi.MAX_CONCURRENT_JOBS.
+# The analysis jobs themselves are ephemeral: 1Gi each, exit when the queue is
+# drained. So heavy capacity exists only while there is work.
 #
-# It is a cron, not a continuous job: Toolforge cron uses
-# `concurrencyPolicy: dont-start-new` (phabricator T377781), so a run that
-# outlives its interval simply suppresses the next trigger rather than
-# stacking pods.
-- name: sweeper
+# It exists as a separate process for a SECURITY reason, not convenience: the
+# x509 certificate that talks to the jobs API is a non-revocable credential
+# with full power over the namespace, and it must not live in the
+# internet-facing webservice. This pod accepts no inbound traffic.
+#
+# It also does the stale-row sweeping the old worker did, so no cron needed.
+- name: dispatcher
   image: tool-wikibias-analyzer/tool-wikibias-analyzer:latest
-  command: analyse
-  schedule: "*/15 * * * *"
+  command: dispatch
+  continuous: true
   mount: all
-  mem: 1Gi
-  cpu: "1"
+  # Sized to a poll loop, not an analysis: lean imports keep RSS ~30Mi.
+  mem: 256Mi
+  cpu: "0.1"
   emails: onfailure
 
 # Re-queues any corpus article missing from the cache. Cheap when warm: it

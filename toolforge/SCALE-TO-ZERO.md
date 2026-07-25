@@ -62,49 +62,42 @@ runs with `dont-start-new` (phabricator T377781), so a run that outlives its
 interval suppresses the next trigger instead of stacking. That makes a cron
 safe as a sweeper.
 
-## Implemented: on-demand jobs
+## Implemented: dispatcher + on-demand jobs
 
-### How it works
-
-The one design that fits the constraints. It keeps correctness (the DB already
-does atomic claiming) and removes essentially all idle cost.
-
-**1. Make the worker exit when there is nothing to do.**
-Replace the infinite loop with a bounded one: drain the queue, and once it has
-been empty for `IDLE_EXIT_AFTER` (say 2 minutes), return cleanly. It already
-releases its claim on shutdown, so this is a small change to the loop
-condition, not a rewrite.
-
-**2. Trigger it from cron instead of running it forever.**
-```yaml
-- name: worker
-  command: worker
-  schedule: "*/10 * * * *"      # was: continuous: true
+```
+web (256Mi, mount:none)  --writes-->  ToolsDB  <--poll 3s--  dispatcher (256Mi, mount:all)
+                                                                  | spawns via Toolforge API
+                                                                  v
+                                                    one-off analysis jobs (1Gi, exit when drained)
 ```
 
-**3. Overlap is already safe.** `claim_next()` takes a row under a
-`WHERE status='pending'` guard, so two workers can never take the same
-article. A tick that finds work in progress simply picks up a different
-article or exits in seconds.
+Why the web tier does NOT spawn jobs itself, although it technically can: the
+x509 certificate in `.toolskube` is not a scoped credential. Its RoleBinding
+(`tools-user`) grants secrets read/write, `pods/exec` and full deployments
+write in the namespace, and Kubernetes has no certificate revocation
+(phabricator T365681 -- the 10-day lifetime is the mitigation). Handing that
+to the one process exposed to the internet means an RCE in the webservice
+escalates to full namespace control for up to 10 days with no way to cut it
+off. The NFS wire layer underneath is `sec=sys` NFSv4 -- unencrypted,
+UID-asserted -- documented only in puppet
+(`modules/labstore/manifests/nfs_mount.pp`), which is another reason to keep
+the mount off the public pod.
 
-### What it costs and saves
+The dispatcher accepts no inbound traffic, never puts user input into a job
+command (jobs run the fixed `analyse` entrypoint and claim their own work from
+the database), and is the single decision point for the concurrency ceiling --
+which also removes the race the web-spawn design had across gunicorn workers.
 
-| | Now | After |
-|---|---|---|
-| Idle pods | 1 permanent | 0 between ticks |
-| Idle reservation | 512Mi + 500m, 24/7 | ~nothing |
-| Worst-case start latency | ~10s | up to 10 min |
+The concurrency ceiling (4, quota is 15) is set by POLITENESS, not quota: the
+per-host rate limiter is in-process, so N parallel jobs multiply the request
+rate Wikidata, MBFC and Crossref see by N.
 
-The latency is the honest trade. It is defensible here because an analysis
-already takes minutes, and the UI now renders partial results as they arrive —
-but it is a real regression for the first-request experience, which is why it
-is proposed rather than done.
+Idle cost after this change: one 256Mi/0.1-CPU pod (measured RSS ~30Mi) plus
+the 256Mi webservice. Heavy capacity (1Gi per analysis) exists only while
+there is work.
 
-### Open question before implementing
+The genuinely better design -- a narrowly-scoped, revocable ServiceAccount
+token for the web tier (`create` on `batch/jobs` only) -- needs an admin-side
+grant; see phabricator T321919, open since 2022, for the state of that
+conversation.
 
-Whether a Toolforge **cron** job may run longer than its interval without
-being killed or duplicated. This needs checking against a real long article
-before switching, since Macron-sized runs are exactly the case that breaks a
-naive cron. If Toolforge caps cron runtime, the worker must instead exit after
-a bounded budget (e.g. 50 minutes) and let the next tick resume — which the
-existing checkpoint/resume logic already supports.
