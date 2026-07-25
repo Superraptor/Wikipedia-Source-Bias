@@ -35,6 +35,15 @@ def _rss_mb():
         return None
 
 
+# One-shot mode: drain the queue, then exit instead of polling forever.
+# This is what an on-demand job runs -- the pod disappears when the work is
+# done, so nothing is reserved while the tool is idle.
+ONESHOT = "--oneshot" in sys.argv or os.environ.get("WSB_ONESHOT") == "1"
+# How long a one-shot worker keeps looking for more work before exiting. Long
+# enough to pick up an article enqueued moments later (saving a whole job
+# start-up), short enough that an idle pod does not linger.
+ONESHOT_IDLE_EXIT_SECONDS = 45
+
 IDLE_SLEEP_SECONDS = 10
 STALE_SWEEP_EVERY = 6  # loop iterations between stale-row sweeps (~1 min)
 
@@ -108,7 +117,11 @@ def main():
         log(f"FATAL: {e}")
         sys.exit(1)
 
+    if ONESHOT:
+        log(f"One-shot mode: will exit after {ONESHOT_IDLE_EXIT_SECONDS}s idle.")
+
     ticks = 0
+    idle_since = None
     while _running:
         if ticks % STALE_SWEEP_EVERY == 0:
             recovered, failed = cache.requeue_stale_running(STALE_MINUTES)
@@ -126,8 +139,17 @@ def main():
             continue
 
         if url is None:
+            if ONESHOT:
+                # Nothing left. Wait briefly for a straggler, then exit so the
+                # pod is released.
+                if idle_since is None:
+                    idle_since = time.monotonic()
+                elif time.monotonic() - idle_since > ONESHOT_IDLE_EXIT_SECONDS:
+                    log("Queue empty; one-shot worker exiting.")
+                    break
             time.sleep(IDLE_SLEEP_SECONDS)
             continue
+        idle_since = None
 
         log(f"Analyzing {url}")
         globals()["_current_url"] = url

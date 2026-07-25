@@ -7,27 +7,24 @@
 # Build-service images have file logging disabled, so read output with
 # `toolforge jobs logs <name> -f` rather than looking for .out/.err on NFS.
 ---
-# The only process that performs an analysis. The web tier just enqueues.
-- name: worker
+# SAFETY NET, not the main path.
+#
+# Analyses normally run as one-off jobs started by the web tier the moment an
+# article is queued (backend/jobsapi.py), so nothing is reserved while the
+# tool is idle. This sweeper exists only for work those jobs missed -- a spawn
+# that failed, a pod killed mid-run, or a row requeued by the stale sweep.
+#
+# It is a cron, not a continuous job: Toolforge cron uses
+# `concurrencyPolicy: dont-start-new` (phabricator T377781), so a run that
+# outlives its interval simply suppresses the next trigger rather than
+# stacking pods.
+- name: sweeper
   image: tool-wikibias-analyzer/tool-wikibias-analyzer:latest
-  command: worker
-  continuous: true
-  # ONE replica. Toolforge is a not-for-profit shared grant, so an idle
-  # reservation is real waste, not accounting slack. A second replica only
-  # parallelises ACROSS articles; within a single article the win comes from
-  # WSB_SOURCE_CONCURRENCY, which is unaffected. Measured idle usage is ~72Mi
-  # against a 512Mi reservation, so the second replica was holding half a
-  # gigabyte to do nothing most of the time.
-  replicas: 1
-  # Kept at 1Gi despite idling at ~21Mi. This is the one place headroom is
-  # genuinely needed: a large article holds every source profile in memory and
-  # the checkpoint serialises the whole growing result, and a worker running at
-  # WSB_SOURCE_CONCURRENCY=6 was measured at 502Mi. 512Mi would sit on the edge
-  # of an OOM kill.
+  command: analyse
+  schedule: "*/15 * * * *"
+  mount: all
   mem: 1Gi
-  # I/O-bound -- almost all of the time is spent waiting on external APIs, so
-  # a full reserved core was waste.
-  cpu: "0.5"
+  cpu: "1"
   emails: onfailure
 
 # Re-queues any corpus article missing from the cache. Cheap when warm: it

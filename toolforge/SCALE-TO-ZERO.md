@@ -33,29 +33,38 @@ while _running:                    # backend/worker.py
   multi-megabyte analysis payloads, and an OOM here takes the public site
   down — the wrong place to be aggressive.
 
-## What is NOT possible, and why
+## Correcting two earlier claims
 
-**On-demand job spawning from the web tier.** The obvious design — enqueue an
-analysis, web tier starts a one-off job, job exits when done, zero idle cost —
-does not work on Toolforge. Verified from inside a running pod:
+An earlier version of this document asserted two things that turned out to be
+**wrong**. Both are recorded here because they are easy mistakes to repeat.
+
+**"A pod cannot start another pod."** False. The evidence was a
+`SelfSubjectAccessReview` for `create batch/jobs` returning
+`{"allowed": false}` -- but that tests the RAW KUBERNETES API, which tools are
+indeed denied (phabricator T321919). The supported route is the **Toolforge
+API gateway**, and its design document says the opposite in as many words:
+
+> "The API is freely usable within Toolforge, both bastion servers and
+> kubernetes pods. This means that a running job can interact with the
+> Toolforge jobs API and CRUD other jobs."
+
+The client certificate was missing only because the Jobs Framework defaults to
+`--mount=none` on build-service images. With `mount: all` it is there:
 
 ```
-SelfSubjectAccessReview: create batch/jobs  ->  {"allowed": false}
+/data/project/wikibias-analyzer/.toolskube -> ['client.crt', 'client.key']
+GET /                 -> 200 "This is the Toolforge API gateway!"
+POST /jobs/v1/tool/{tool}/jobs                     <- creates a job
 ```
 
-The pod has a Kubernetes service-account token, but no permission to create
-Jobs, and the build-service image has neither `kubectl` nor the `~/.toolskube`
-client certificate the `toolforge jobs` API expects. So a pod cannot start
-another pod. Any design that assumes it can is dead on arrival.
+**"A cron would pile up overlapping pods."** False. Toolforge cron already
+runs with `dont-start-new` (phabricator T377781), so a run that outlives its
+interval suppresses the next trigger instead of stacking. That makes a cron
+safe as a sweeper.
 
-**A plain cron replacing the worker.** Attractive, but wrong for this
-workload: a single analysis can run for hours (Emmanuel Macron is ~1076
-references). A cron firing every few minutes against a job that outlives the
-interval either piles up overlapping pods or silently skips runs, and
-Toolforge does not expose Kubernetes' `concurrencyPolicy` through
-`jobs.yaml`.
+## Implemented: on-demand jobs
 
-## Plan: self-terminating worker + cron trigger
+### How it works
 
 The one design that fits the constraints. It keeps correctness (the DB already
 does atomic claiming) and removes essentially all idle cost.

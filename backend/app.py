@@ -12,6 +12,7 @@ from analyzer import normalize_analysis
 from wikipedia_sources_bias.analysis import ArticleNotFound
 from wikipedia_sources_bias.provenance import METHOD_VERSION
 import status_i18n
+import jobsapi
 from invariants import check_analysis, INVARIANTS
 
 # The Nuxt SPA is generated into backend/static at build time (see the root
@@ -139,6 +140,15 @@ def analyze():
         if cache is None:
             return jsonify({"error": "Cache unavailable, cannot queue analysis"}), 503
         cache.enqueue(url)
+        # Start a one-off job for this article. Best-effort: the row is already
+        # queued, so if this fails the sweeper cron picks it up shortly. It must
+        # never turn a successful enqueue into a failed request.
+        try:
+            started, detail = jobsapi.spawn_analysis(url)
+            if not started:
+                print(f"analysis job not started ({detail})", file=sys.stderr)
+        except Exception as exc:  # pragma: no cover - defensive
+            print(f"analysis job spawn raised: {exc}", file=sys.stderr)
         return jsonify({"status": PENDING, "page_url": url}), 202
 
     try:
