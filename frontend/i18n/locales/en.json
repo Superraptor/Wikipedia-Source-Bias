@@ -103,7 +103,8 @@
     "contest": "Correct this",
     "fixOnWikidata": "Fix on Wikidata ({id})",
     "noWikidataItem": "no Wikidata item matched",
-    "reportHere": "report here"
+    "reportHere": "report here",
+    "visitSource": "Visit source: {url}"
   },
   "lean": {
     "left": "Left",

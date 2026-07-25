@@ -103,7 +103,8 @@
     "contest": "Corriger",
     "fixOnWikidata": "Corriger sur Wikidata ({id})",
     "noWikidataItem": "aucun élément Wikidata associé",
-    "reportHere": "signaler ici"
+    "reportHere": "signaler ici",
+    "visitSource": "Consulter la source : {url}"
   },
   "lean": {
     "left": "Gauche",

@@ -26,7 +26,25 @@
               @click="toggle(i)"
             >
               <td class="sources-table__src">
-                <span class="sources-table__domain">{{ s.domain || truncate(s.url, 28) }}</span>
+                <!-- The reference itself was previously unreachable: the URL
+                     was rendered as plain text, so a reader could see a source
+                     but not check it. Checking a source is the whole point.
+                     @click.stop keeps the link from also toggling the row.
+                     rel="noreferrer" matters here: Toolforge's terms forbid
+                     leaking our readers to third parties. -->
+                <a
+                  v-if="s.url"
+                  class="sources-table__domain sources-table__link"
+                  :href="s.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  :title="t('sourcesTable.visitSource', { url: s.url })"
+                  @click.stop
+                >
+                  {{ s.domain || truncate(s.url, 28) }}
+                  <CdxIcon :icon="cdxIconLinkExternal" size="x-small" aria-hidden="true" />
+                </a>
+                <span v-else class="sources-table__domain">{{ s.domain || "—" }}</span>
                 <span class="sources-table__url">{{ truncate(s.url, 52) }}</span>
               </td>
               <td :data-label="t('sourcesTable.columnCountry')">
@@ -108,7 +126,7 @@
 <script setup>
 import { ref, computed, h } from "vue";
 import { CdxButton, CdxIcon } from "@wikimedia/codex";
-import { cdxIconNext, cdxIconPrevious } from "@wikimedia/codex-icons";
+import { cdxIconNext, cdxIconPrevious, cdxIconLinkExternal } from "@wikimedia/codex-icons";
 import { countryLabel, geographyNote, leanBadge, reliabilityBadge } from "~/utils/labels.js";
 
 const { t } = useI18n();
@@ -302,6 +320,21 @@ ReliabilityBadge.props = ["level"];
   display: block;
   font-weight: 600;
   color: var(--wsi-ink);
+}
+.sources-table__link {
+  color: var(--wsi-blue);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+}
+.sources-table__link:hover {
+  text-decoration: underline;
+}
+.sources-table__link:focus-visible {
+  outline: 2px solid var(--wsi-blue);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 .sources-table__url {
   display: block;
