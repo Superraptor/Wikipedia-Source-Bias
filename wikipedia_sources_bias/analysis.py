@@ -41,6 +41,25 @@ def _load_env_tokens():
 _load_env_tokens()
 
 
+# Sources between partial-progress checkpoints. See the note at the call site.
+CHECKPOINT_EVERY = 10
+
+# Sources analysed concurrently within one article. The work is almost entirely
+# network wait (Wikidata, MBFC, Crossref, Wayback), so the CPU is idle and
+# concurrency buys close to linear speedup. Politeness does NOT depend on this
+# number: _polite_get gates every request through a shared per-host limiter, so
+# raising it does not raise the rate any one service sees.
+DEFAULT_SOURCE_CONCURRENCY = 6
+
+
+def _source_concurrency() -> int:
+    try:
+        n = int(os.environ.get("WSB_SOURCE_CONCURRENCY", DEFAULT_SOURCE_CONCURRENCY))
+    except (TypeError, ValueError):
+        return DEFAULT_SOURCE_CONCURRENCY
+    return max(1, n)
+
+
 class ArticleNotFound(Exception):
     """Raised when a requested Wikipedia page or URL cannot be found (404/invalid)."""
     pass
@@ -2943,7 +2962,17 @@ def analyze_page(
     skip_rate_limiting: bool = False,
     output: str | None = None,
     split_multiple: bool = False,
+    progress_cb: Any = None,
+    partial_cb: Any = None,
 ) -> dict[str, Any]:
+    """Analyse a Wikipedia article's references.
+
+    progress_cb(stage, done, total) reports how far the run has got, so a
+    caller can surface a progress bar and an ETA for an analysis that runs for
+    minutes. partial_cb(result) receives each checkpoint snapshot, letting a
+    caller publish results progressively instead of blocking until the end.
+    Exceptions from either are swallowed: reporting must never break analysis.
+    """
     cache_suffix = ""
     if countries_only:
         cache_suffix += "_countries"
@@ -3031,9 +3060,15 @@ def analyze_page(
             dedup_candidate_urls = []
 
     total = len(dedup_candidate_urls)
-    for idx, cand_url in enumerate(dedup_candidate_urls, start=1):
-        if idx <= len(sources):
-            continue
+    if progress_cb is not None:
+        try:
+            progress_cb("sources", len(sources), total)
+        except Exception:
+            pass
+
+    def _process_one(idx, cand_url):
+        """Analyse ONE source. Pure with respect to `sources`: the caller
+        appends, so ordering stays deterministic under concurrency."""
 
         if not skip_rate_limiting:
             progress_pct = int((idx / total) * 100) if total > 0 else 100
@@ -3072,9 +3107,28 @@ def analyze_page(
         author_profiles = [analyze_author_bias(a, profile["geography"], skip_rate_limiting=skip_rate_limiting) for a in author_names]
         profile["author_profiles"] = author_profiles
         
+        return profile
+
+    # Sources already present come from a resumed partial run.
+    pending_items = [
+        (i, u) for i, u in enumerate(dedup_candidate_urls, start=1)
+        if i > len(sources)
+    ]
+    workers = min(_source_concurrency(), len(pending_items)) if pending_items else 1
+
+    def _collect(profile):
+        """Runs on the calling thread only, so `sources` needs no locking."""
         sources.append(profile)
 
-        if not no_cache:
+
+        # Checkpoint partial progress so a killed process resumes instead of
+        # restarting -- but NOT after every source. This writes the WHOLE
+        # growing result, so saving each time costs O(n^2) bytes: for an
+        # 880-source article that is ~1.5GB of writes for a ~3MB result.
+        # Every CHECKPOINT_EVERY sources (and always the last) keeps resumption
+        # cheap while losing at most a handful of sources of work.
+        is_last_source = len(sources) >= total
+        if not no_cache and (len(sources) % CHECKPOINT_EVERY == 0 or is_last_source):
             partial_result = {
                 "page_title": _extract_page_title(url),
                 "page_url": url,
@@ -3090,6 +3144,57 @@ def analyze_page(
                 "is_partial": True
             }
             _put_page_cache(cache_key, partial_result)
+
+            # Let the caller publish this partial snapshot (the web worker
+            # serves it so a long analysis renders progressively instead of
+            # blocking on a spinner). Never let reporting break an analysis.
+            if partial_cb is not None:
+                try:
+                    partial_cb(partial_result)
+                except Exception:
+                    pass
+
+    # NOT pool.map: it yields strictly in submission order, so one slow source
+    # blocks every completed one behind it -- an article whose first source
+    # hangs would report no progress and checkpoint nothing for its whole run.
+    # as_completed lets progress track work actually finished, while `sources`
+    # is appended in index order because resumption relies on that ordering.
+    if workers > 1:
+        results_by_index = {}
+        next_index = pending_items[0][0]
+        completed = 0
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = {pool.submit(_process_one, i, u): i for i, u in pending_items}
+            for future in as_completed(futures):
+                index = futures[future]
+                # .result() re-raises, preserving the serial behaviour where a
+                # failing source fails the analysis.
+                results_by_index[index] = future.result()
+                completed += 1
+                if progress_cb is not None:
+                    try:
+                        progress_cb("sources", len(sources) + completed, total)
+                    except Exception:
+                        pass
+                while next_index in results_by_index:
+                    _collect(results_by_index.pop(next_index))
+                    next_index += 1
+        for index in sorted(results_by_index):
+            _collect(results_by_index[index])
+    else:
+        for i, u in pending_items:
+            _collect(_process_one(i, u))
+            if progress_cb is not None:
+                try:
+                    progress_cb("sources", len(sources), total)
+                except Exception:
+                    pass
+
+    if progress_cb is not None:
+        try:
+            progress_cb("aggregating", total, total)
+        except Exception:
+            pass
 
     page_title_val = _extract_page_title(url)
 

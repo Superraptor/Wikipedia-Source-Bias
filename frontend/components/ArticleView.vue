@@ -31,14 +31,23 @@
 
     <main v-else class="wsi-container page-article__main">
       <LoadingState v-if="state.status === 'loading'" />
-      <LoadingState v-else-if="state.status === 'pending'" pending :progress="state.progress" />
+      <!-- A pending run with nothing analysed yet gets the plain spinner. -->
+      <LoadingState
+        v-else-if="state.status === 'pending' && !state.data"
+        pending
+        :progress="state.progress"
+      />
       <ErrorState v-else-if="state.status === 'error'" :detail="errorDetail" />
       <EmptyState v-else-if="state.status === 'empty'" />
-      <DashboardLayout
-        v-else-if="state.status === 'loaded' && state.data"
-        :analysis="state.data"
-        @compare="goToArticle"
-      />
+      <!-- Otherwise render the dashboard -- including while still running.
+           Every reference is analysed now, which takes minutes on a large
+           article, so results are shown as they accumulate rather than behind
+           a spinner. PartialNotice says plainly that more is still coming, so
+           an in-progress figure is never mistaken for a final one. -->
+      <template v-else-if="state.data">
+        <PartialNotice v-if="isPartial" :progress="state.progress" />
+        <DashboardLayout :analysis="state.data" @compare="goToArticle" />
+      </template>
       <!-- Never render nothing: an unhandled status used to leave a blank
            page with no way to tell a queued analysis from a broken one. -->
       <ErrorState
@@ -46,7 +55,8 @@
         :detail="t('states.errorUnexpected', { status: state.status })"
       />
       <!-- Provenance at the FOOT of the analysis: it answers "where did this
-           come from" once the reader has seen the figures. -->
+           come from" once the reader has seen the figures. Held back until the
+           run is complete, since a partial result is not yet reproducible. -->
       <ProvenanceBar v-if="state.status === 'loaded'" :analysis="state.data" />
     </main>
   </div>
@@ -64,6 +74,7 @@ import ErrorState from "~/components/ErrorState.vue";
 import EmptyState from "~/components/EmptyState.vue";
 import DashboardLayout from "~/components/DashboardLayout.vue";
 import ProvenanceBar from "~/components/ProvenanceBar.vue";
+import PartialNotice from "~/components/PartialNotice.vue";
 import { useAnalysis } from "~/composables/useAnalysis.js";
 import { routeForUrl } from "~/utils/wikiroute.js";
 
@@ -82,6 +93,10 @@ const displayTitle = computed(() => (props.title || "").replace(/_/g, " "));
 
 // The backend answers 404 with code "article_not_found"; useAnalysis turns
 // that into this key. Anything else is a genuine analysis failure.
+// True while results are still accumulating: a dashboard shown mid-run must
+// say so, or an in-progress figure reads as a final one.
+const isPartial = computed(() => state.value.status === "pending" && !!state.value.data);
+
 const notFound = computed(
   () => state.value.status === "error"
     && state.value.errorKey === "states.errorArticleNotFound",

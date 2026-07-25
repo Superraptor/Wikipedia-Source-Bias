@@ -113,6 +113,17 @@ def analyze():
                     body["queue_position"] = cache.queue_position(url)
                 except Exception:
                     pass
+
+            # Serve what has been analysed so far. Every reference is now
+            # analysed, which takes minutes on a large article; without this
+            # the reader stares at a spinner for the whole run instead of
+            # watching the dashboard fill in.
+            try:
+                partial = cache.get_partial(url)
+            except Exception:
+                partial = None
+            if partial and partial.get("sources"):
+                body["partial"] = normalize_analysis(partial)
             return jsonify(body), 202
         if status == ERROR and not SYNC_ANALYSIS:
             # A missing article is a 404 with a code the UI can translate, not
