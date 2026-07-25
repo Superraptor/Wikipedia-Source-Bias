@@ -1,0 +1,945 @@
+{
+  "entries": {
+    ".ad": [
+      "Andorra",
+      "Europe"
+    ],
+    ".ae": [
+      "United Arab Emirates",
+      "Middle East"
+    ],
+    ".af": [
+      "Afghanistan",
+      "Asia"
+    ],
+    ".ag": [
+      "Antigua and Barbuda",
+      "North America"
+    ],
+    ".al": [
+      "Albania",
+      "Europe"
+    ],
+    ".am": [
+      "Armenia",
+      "Asia"
+    ],
+    ".ao": [
+      "Angola",
+      "Africa"
+    ],
+    ".ar": [
+      "Argentina",
+      "South America"
+    ],
+    ".as": [
+      "American Samoa",
+      "Oceania"
+    ],
+    ".at": [
+      "Austria",
+      "Europe"
+    ],
+    ".au": [
+      "Australia",
+      "Oceania"
+    ],
+    ".aw": [
+      "Aruba",
+      "North America"
+    ],
+    ".az": [
+      "Azerbaijan",
+      "Asia"
+    ],
+    ".ba": [
+      "Bosnia and Herzegovina",
+      "Europe"
+    ],
+    ".bb": [
+      "Barbados",
+      "North America"
+    ],
+    ".bd": [
+      "Bangladesh",
+      "Asia"
+    ],
+    ".be": [
+      "Belgium",
+      "Europe"
+    ],
+    ".bf": [
+      "Burkina Faso",
+      "Africa"
+    ],
+    ".bg": [
+      "Bulgaria",
+      "Europe"
+    ],
+    ".bh": [
+      "Bahrain",
+      "Middle East"
+    ],
+    ".bi": [
+      "Burundi",
+      "Africa"
+    ],
+    ".bj": [
+      "Benin",
+      "Africa"
+    ],
+    ".bl": [
+      "Saint Barthélemy",
+      "North America"
+    ],
+    ".bm": [
+      "Bermuda",
+      "North America"
+    ],
+    ".bn": [
+      "Brunei",
+      "Asia"
+    ],
+    ".bo": [
+      "Bolivia",
+      "South America"
+    ],
+    ".bq": [
+      "Caribbean Netherlands",
+      "North America"
+    ],
+    ".br": [
+      "Brazil",
+      "South America"
+    ],
+    ".bs": [
+      "The Bahamas",
+      "North America"
+    ],
+    ".bt": [
+      "Bhutan",
+      "Asia"
+    ],
+    ".bw": [
+      "Botswana",
+      "Africa"
+    ],
+    ".by": [
+      "Belarus",
+      "Europe"
+    ],
+    ".bz": [
+      "Belize",
+      "North America"
+    ],
+    ".ca": [
+      "Canada",
+      "North America"
+    ],
+    ".cd": [
+      "Democratic Republic of the Congo",
+      "Africa"
+    ],
+    ".cg": [
+      "Republic of the Congo",
+      "Africa"
+    ],
+    ".ch": [
+      "Switzerland",
+      "Europe"
+    ],
+    ".ci": [
+      "Ivory Coast",
+      "Africa"
+    ],
+    ".ck": [
+      "Cook Islands",
+      "Oceania"
+    ],
+    ".cl": [
+      "Chile",
+      "South America"
+    ],
+    ".cm": [
+      "Cameroon",
+      "Africa"
+    ],
+    ".co": [
+      "Colombia",
+      "South America"
+    ],
+    ".cr": [
+      "Costa Rica",
+      "North America"
+    ],
+    ".cu": [
+      "Cuba",
+      "North America"
+    ],
+    ".cv": [
+      "Cape Verde",
+      "Africa"
+    ],
+    ".cw": [
+      "Curaçao",
+      "North America"
+    ],
+    ".cx": [
+      "Christmas Island",
+      "Asia"
+    ],
+    ".cy": [
+      "Cyprus",
+      "Europe"
+    ],
+    ".cz": [
+      "Czech Republic",
+      "Europe"
+    ],
+    ".de": [
+      "Germany",
+      "Europe"
+    ],
+    ".dj": [
+      "Djibouti",
+      "Africa"
+    ],
+    ".dk": [
+      "Denmark",
+      "Europe"
+    ],
+    ".dm": [
+      "Dominica",
+      "North America"
+    ],
+    ".do": [
+      "Dominican Republic",
+      "North America"
+    ],
+    ".dz": [
+      "Algeria",
+      "Africa"
+    ],
+    ".ec": [
+      "Ecuador",
+      "South America"
+    ],
+    ".ee": [
+      "Estonia",
+      "Europe"
+    ],
+    ".eg": [
+      "Egypt",
+      "Africa"
+    ],
+    ".er": [
+      "Eritrea",
+      "Africa"
+    ],
+    ".es": [
+      "Spain",
+      "Europe"
+    ],
+    ".et": [
+      "Ethiopia",
+      "Africa"
+    ],
+    ".eu": [
+      "European Union",
+      "Europe"
+    ],
+    ".fi": [
+      "Finland",
+      "Europe"
+    ],
+    ".fj": [
+      "Fiji",
+      "Oceania"
+    ],
+    ".fk": [
+      "Falkland Islands",
+      "South America"
+    ],
+    ".fo": [
+      "Faroe Islands",
+      "Europe"
+    ],
+    ".fr": [
+      "France",
+      "Europe"
+    ],
+    ".gd": [
+      "Grenada",
+      "North America"
+    ],
+    ".ge": [
+      "Georgia",
+      "Europe"
+    ],
+    ".gf": [
+      "French Guiana",
+      "South America"
+    ],
+    ".gh": [
+      "Ghana",
+      "Africa"
+    ],
+    ".gi": [
+      "Gibraltar",
+      "Europe"
+    ],
+    ".gm": [
+      "The Gambia",
+      "Africa"
+    ],
+    ".gn": [
+      "Guinea",
+      "Africa"
+    ],
+    ".gp": [
+      "Guadeloupe",
+      "North America"
+    ],
+    ".gr": [
+      "Greece",
+      "Europe"
+    ],
+    ".gs": [
+      "South Georgia and the South Sandwich Islands",
+      "South America"
+    ],
+    ".gt": [
+      "Guatemala",
+      "North America"
+    ],
+    ".gu": [
+      "Guam",
+      "Oceania"
+    ],
+    ".gw": [
+      "Guinea-Bissau",
+      "Africa"
+    ],
+    ".gy": [
+      "Guyana",
+      "South America"
+    ],
+    ".hk": [
+      "Hong Kong",
+      "Asia"
+    ],
+    ".hn": [
+      "Honduras",
+      "North America"
+    ],
+    ".hr": [
+      "Croatia",
+      "Europe"
+    ],
+    ".ht": [
+      "Haiti",
+      "North America"
+    ],
+    ".hu": [
+      "Hungary",
+      "Europe"
+    ],
+    ".id": [
+      "Indonesia",
+      "Asia"
+    ],
+    ".ie": [
+      "Ireland",
+      "Europe"
+    ],
+    ".il": [
+      "Israel",
+      "Middle East"
+    ],
+    ".in": [
+      "India",
+      "Asia"
+    ],
+    ".iq": [
+      "Iraq",
+      "Middle East"
+    ],
+    ".ir": [
+      "Iran",
+      "Middle East"
+    ],
+    ".is": [
+      "Iceland",
+      "Europe"
+    ],
+    ".it": [
+      "Italy",
+      "Europe"
+    ],
+    ".je": [
+      "Jersey",
+      "Europe"
+    ],
+    ".jm": [
+      "Jamaica",
+      "North America"
+    ],
+    ".jo": [
+      "Jordan",
+      "Middle East"
+    ],
+    ".jp": [
+      "Japan",
+      "Asia"
+    ],
+    ".ke": [
+      "Kenya",
+      "Africa"
+    ],
+    ".kg": [
+      "Kyrgyzstan",
+      "Asia"
+    ],
+    ".kh": [
+      "Cambodia",
+      "Asia"
+    ],
+    ".ki": [
+      "Kiribati",
+      "Oceania"
+    ],
+    ".km": [
+      "Comoros",
+      "Africa"
+    ],
+    ".kn": [
+      "Saint Kitts and Nevis",
+      "North America"
+    ],
+    ".kp": [
+      "North Korea",
+      "Asia"
+    ],
+    ".kr": [
+      "South Korea",
+      "Asia"
+    ],
+    ".kw": [
+      "Kuwait",
+      "Middle East"
+    ],
+    ".ky": [
+      "Cayman Islands",
+      "North America"
+    ],
+    ".kz": [
+      "Kazakhstan",
+      "Europe"
+    ],
+    ".la": [
+      "Laos",
+      "Asia"
+    ],
+    ".lb": [
+      "Lebanon",
+      "Middle East"
+    ],
+    ".lc": [
+      "Saint Lucia",
+      "North America"
+    ],
+    ".li": [
+      "Liechtenstein",
+      "Europe"
+    ],
+    ".lk": [
+      "Sri Lanka",
+      "Asia"
+    ],
+    ".lr": [
+      "Liberia",
+      "Africa"
+    ],
+    ".ls": [
+      "Lesotho",
+      "Africa"
+    ],
+    ".lt": [
+      "Lithuania",
+      "Europe"
+    ],
+    ".lu": [
+      "Luxembourg",
+      "Europe"
+    ],
+    ".lv": [
+      "Latvia",
+      "Europe"
+    ],
+    ".ma": [
+      "Morocco",
+      "Africa"
+    ],
+    ".mc": [
+      "Monaco",
+      "Europe"
+    ],
+    ".md": [
+      "Moldova",
+      "Europe"
+    ],
+    ".me": [
+      "Montenegro",
+      "Europe"
+    ],
+    ".mf": [
+      "Saint-Martin",
+      "North America"
+    ],
+    ".mg": [
+      "Madagascar",
+      "Africa"
+    ],
+    ".mh": [
+      "Marshall Islands",
+      "Oceania"
+    ],
+    ".mk": [
+      "North Macedonia",
+      "Europe"
+    ],
+    ".mm": [
+      "Myanmar",
+      "Asia"
+    ],
+    ".mn": [
+      "Mongolia",
+      "Asia"
+    ],
+    ".mo": [
+      "Macau",
+      "Asia"
+    ],
+    ".mp": [
+      "Northern Mariana Islands",
+      "Oceania"
+    ],
+    ".mq": [
+      "Martinique",
+      "North America"
+    ],
+    ".mr": [
+      "Mauritania",
+      "Africa"
+    ],
+    ".ms": [
+      "Montserrat",
+      "North America"
+    ],
+    ".mt": [
+      "Malta",
+      "Europe"
+    ],
+    ".mu": [
+      "Mauritius",
+      "Africa"
+    ],
+    ".mv": [
+      "Maldives",
+      "Asia"
+    ],
+    ".mw": [
+      "Malawi",
+      "Africa"
+    ],
+    ".mx": [
+      "Mexico",
+      "North America"
+    ],
+    ".my": [
+      "Malaysia",
+      "Asia"
+    ],
+    ".mz": [
+      "Mozambique",
+      "Africa"
+    ],
+    ".na": [
+      "Namibia",
+      "Africa"
+    ],
+    ".nc": [
+      "New Caledonia",
+      "Oceania"
+    ],
+    ".ne": [
+      "Niger",
+      "Africa"
+    ],
+    ".nf": [
+      "Norfolk Island",
+      "Oceania"
+    ],
+    ".ng": [
+      "Nigeria",
+      "Africa"
+    ],
+    ".ni": [
+      "Nicaragua",
+      "North America"
+    ],
+    ".no": [
+      "Norway",
+      "Europe"
+    ],
+    ".np": [
+      "Nepal",
+      "Asia"
+    ],
+    ".nr": [
+      "Nauru",
+      "Oceania"
+    ],
+    ".nz": [
+      "New Zealand",
+      "Oceania"
+    ],
+    ".om": [
+      "Oman",
+      "Middle East"
+    ],
+    ".pa": [
+      "Panama",
+      "North America"
+    ],
+    ".pe": [
+      "Peru",
+      "South America"
+    ],
+    ".pf": [
+      "French Polynesia",
+      "Oceania"
+    ],
+    ".pg": [
+      "Papua New Guinea",
+      "Oceania"
+    ],
+    ".ph": [
+      "Philippines",
+      "Asia"
+    ],
+    ".pk": [
+      "Pakistan",
+      "Asia"
+    ],
+    ".pl": [
+      "Poland",
+      "Europe"
+    ],
+    ".pm": [
+      "Saint Pierre and Miquelon",
+      "North America"
+    ],
+    ".pn": [
+      "Pitcairn Islands",
+      "Oceania"
+    ],
+    ".pr": [
+      "Puerto Rico",
+      "North America"
+    ],
+    ".ps": [
+      "Palestine",
+      "Middle East"
+    ],
+    ".pt": [
+      "Portugal",
+      "Europe"
+    ],
+    ".pw": [
+      "Palau",
+      "Oceania"
+    ],
+    ".py": [
+      "Paraguay",
+      "South America"
+    ],
+    ".qa": [
+      "Qatar",
+      "Middle East"
+    ],
+    ".re": [
+      "Réunion",
+      "Africa"
+    ],
+    ".ro": [
+      "Romania",
+      "Europe"
+    ],
+    ".rs": [
+      "Serbia",
+      "Europe"
+    ],
+    ".ru": [
+      "Russia",
+      "Europe"
+    ],
+    ".rw": [
+      "Rwanda",
+      "Africa"
+    ],
+    ".sa": [
+      "Saudi Arabia",
+      "Middle East"
+    ],
+    ".sb": [
+      "Solomon Islands",
+      "Oceania"
+    ],
+    ".sc": [
+      "Seychelles",
+      "Africa"
+    ],
+    ".sd": [
+      "Sudan",
+      "Africa"
+    ],
+    ".se": [
+      "Sweden",
+      "Europe"
+    ],
+    ".sg": [
+      "Singapore",
+      "Asia"
+    ],
+    ".si": [
+      "Slovenia",
+      "Europe"
+    ],
+    ".sj": [
+      "Svalbard and Jan Mayen",
+      "Europe"
+    ],
+    ".sk": [
+      "Slovakia",
+      "Europe"
+    ],
+    ".sl": [
+      "Sierra Leone",
+      "Africa"
+    ],
+    ".sm": [
+      "San Marino",
+      "Europe"
+    ],
+    ".sn": [
+      "Senegal",
+      "Africa"
+    ],
+    ".so": [
+      "Somalia",
+      "Africa"
+    ],
+    ".sr": [
+      "Suriname",
+      "South America"
+    ],
+    ".ss": [
+      "South Sudan",
+      "Africa"
+    ],
+    ".su": [
+      "Russia",
+      "Europe"
+    ],
+    ".sv": [
+      "El Salvador",
+      "North America"
+    ],
+    ".swiss": [
+      "Switzerland",
+      "Europe"
+    ],
+    ".sx": [
+      "Sint Maarten",
+      "North America"
+    ],
+    ".sy": [
+      "Syria",
+      "Middle East"
+    ],
+    ".sz": [
+      "Eswatini",
+      "Africa"
+    ],
+    ".tc": [
+      "Turks and Caicos Islands",
+      "North America"
+    ],
+    ".td": [
+      "Chad",
+      "Africa"
+    ],
+    ".tf": [
+      "French Southern and Antarctic Lands",
+      "Africa"
+    ],
+    ".tg": [
+      "Togo",
+      "Africa"
+    ],
+    ".th": [
+      "Thailand",
+      "Asia"
+    ],
+    ".tj": [
+      "Tajikistan",
+      "Asia"
+    ],
+    ".tl": [
+      "Timor-Leste",
+      "Asia"
+    ],
+    ".tm": [
+      "Turkmenistan",
+      "Asia"
+    ],
+    ".tn": [
+      "Tunisia",
+      "Africa"
+    ],
+    ".tr": [
+      "Turkey",
+      "Middle East"
+    ],
+    ".tt": [
+      "Trinidad and Tobago",
+      "North America"
+    ],
+    ".tw": [
+      "Taiwan",
+      "Asia"
+    ],
+    ".tz": [
+      "Tanzania",
+      "Africa"
+    ],
+    ".ua": [
+      "Ukraine",
+      "Europe"
+    ],
+    ".ug": [
+      "Uganda",
+      "Africa"
+    ],
+    ".uk": [
+      "United Kingdom",
+      "Europe"
+    ],
+    ".um": [
+      "United States Minor Outlying Islands",
+      "North America"
+    ],
+    ".us": [
+      "United States",
+      "North America"
+    ],
+    ".uy": [
+      "Uruguay",
+      "South America"
+    ],
+    ".uz": [
+      "Uzbekistan",
+      "Asia"
+    ],
+    ".va": [
+      "Vatican City",
+      "Europe"
+    ],
+    ".vc": [
+      "Saint Vincent and the Grenadines",
+      "North America"
+    ],
+    ".ve": [
+      "Venezuela",
+      "South America"
+    ],
+    ".vg": [
+      "British Virgin Islands",
+      "North America"
+    ],
+    ".vi": [
+      "United States Virgin Islands",
+      "North America"
+    ],
+    ".vn": [
+      "Vietnam",
+      "Asia"
+    ],
+    ".vu": [
+      "Vanuatu",
+      "Oceania"
+    ],
+    ".wf": [
+      "Wallis and Futuna",
+      "Oceania"
+    ],
+    ".ye": [
+      "Yemen",
+      "Middle East"
+    ],
+    ".yt": [
+      "Mayotte",
+      "Africa"
+    ],
+    ".za": [
+      "South Africa",
+      "Africa"
+    ],
+    ".zm": [
+      "Zambia",
+      "Africa"
+    ],
+    ".zw": [
+      "Zimbabwe",
+      "Africa"
+    ]
+  },
+  "meta": {
+    "ambiguous": {},
+    "endpoint": "https://query.wikidata.org/sparql",
+    "fetched_at": "2026-07-25T15:03:52Z",
+    "imported": 226,
+    "no_region_on_wikidata": [
+      ".ac",
+      ".aq",
+      ".ax",
+      ".bv",
+      ".hm"
+    ],
+    "overrides": 5,
+    "query_sha256": "6801ad7c219f",
+    "refused_generic_use": [
+      ".ai",
+      ".cc",
+      ".cf",
+      ".fm",
+      ".ga",
+      ".gg",
+      ".gl",
+      ".gq",
+      ".im",
+      ".io",
+      ".ly",
+      ".ml",
+      ".nu",
+      ".sh",
+      ".st",
+      ".tk",
+      ".to",
+      ".tv",
+      ".ws"
+    ],
+    "source": "Wikidata P78 (top-level Internet domain), CC0"
+  }
+}

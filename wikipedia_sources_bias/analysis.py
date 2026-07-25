@@ -16,6 +16,7 @@ from .cachestore import get_store
 from . import ratelimit
 from .urlnorm import canonical_page_url
 from .provenance import METHOD_VERSION, extract_revision, permalink
+from .tld_geography import data_version as tld_data_version, resolve as resolve_tld
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 
@@ -102,7 +103,6 @@ def _drop_bare_homepages(urls: list[str]) -> list[str]:
 
 from .heuristics_data import (
     DOMAIN_BIAS_DATABASE,
-    TLD_GEOGRAPHY_MAP,
     FIRST_NAME_GENDER,
     SURNAME_ORIGIN_PATTERNS,
     SUBJECTIVE_LOADED_WORDS,
@@ -1339,33 +1339,31 @@ def analyze_source_bias(url: str, wikidata: dict[str, Any] | None = None) -> dic
         source_type = domain_info.get("type", "unknown")
         language = domain_info.get("default_language", "English")
     else:
-        country = "Unknown"
-        region = "Unknown"
-        for suffix, geo in TLD_GEOGRAPHY_MAP.items():
-            if host.endswith(suffix):
-                country, region = geo
-                break
+        # One lookup for both country and language. These used to be two
+        # independent loops over the same table, each with its own `break`:
+        # over an unordered dict, a host could take its country from one
+        # suffix and its language from another.
+        tld_country, tld_region, suffix = resolve_tld(host)
+        country = tld_country or "Unknown"
+        region = tld_region or "Unknown"
 
         language = "English"
-        for suffix in TLD_GEOGRAPHY_MAP.keys():
-            if host.endswith(suffix):
-                if suffix in {".fr", ".be", ".ch"}:
-                    language = "French"
-                elif suffix in {".de", ".at", ".ch"}:
-                    language = "German"
-                elif suffix in {".es", ".mx", ".ar", ".cl", ".co"}:
-                    language = "Spanish"
-                elif suffix in {".jp"}:
-                    language = "Japanese"
-                elif suffix in {".cn", ".hk", ".tw"}:
-                    language = "Chinese"
-                elif suffix in {".ru", ".ua", ".by"}:
-                    language = "Russian"
-                elif suffix in {".br", ".pt"}:
-                    language = "Portuguese"
-                elif suffix in {".it"}:
-                    language = "Italian"
-                break
+        if suffix in {".fr", ".be", ".ch"}:
+            language = "French"
+        elif suffix in {".de", ".at"}:
+            language = "German"
+        elif suffix in {".es", ".mx", ".ar", ".cl", ".co"}:
+            language = "Spanish"
+        elif suffix in {".jp"}:
+            language = "Japanese"
+        elif suffix in {".cn", ".hk", ".tw"}:
+            language = "Chinese"
+        elif suffix in {".ru", ".ua", ".by"}:
+            language = "Russian"
+        elif suffix in {".br", ".pt"}:
+            language = "Portuguese"
+        elif suffix in {".it"}:
+            language = "Italian"
 
         path = parsed.path.lower()
         if "/fr/" in path or "fr." in host:
@@ -3234,6 +3232,10 @@ def analyze_page(
             "page_id": page_id,
             "revision_permalink": permalink(url, revision_id),
             "method_version": METHOD_VERSION,
+            # The TLD table is no longer in the code METHOD_VERSION hashes, so
+            # it needs its own identifier or two checkouts holding different
+            # Wikidata snapshots would claim identical, comparable methods.
+            "tld_data_version": tld_data_version(),
             "is_partial": False
         }
     else:
@@ -3256,6 +3258,7 @@ def analyze_page(
             "page_id": page_id,
             "revision_permalink": permalink(url, revision_id),
             "method_version": METHOD_VERSION,
+            "tld_data_version": tld_data_version(),
             "is_partial": False
         }
 

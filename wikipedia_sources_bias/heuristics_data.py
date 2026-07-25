@@ -634,84 +634,37 @@ DOMAIN_BIAS_DATABASE: dict[str, dict[str, Any]] = {
 for entry in DOMAIN_BIAS_DATABASE.values():
     entry.pop("reliability", None)
 
-# TLD & ccTLD Mappings for Fallback Geography
-TLD_GEOGRAPHY_MAP: dict[str, tuple[str, str]] = {
-    # Supranational and multi-part TLDs that real citations use. ".eu" was
-    # absent, so politico.eu had no country signal at all.
-    ".eu": ("European Union", "Europe"),
-    ".com.au": ("Australia", "Oceania"),
-    ".net.au": ("Australia", "Oceania"),
-    ".org.au": ("Australia", "Oceania"),
-    ".co.nz": ("New Zealand", "Oceania"),
-    ".co.jp": ("Japan", "Asia"),
-    ".or.jp": ("Japan", "Asia"),
-    ".com.br": ("Brazil", "South America"),
-    ".com.ar": ("Argentina", "South America"),
-    ".com.mx": ("Mexico", "North America"),
-    ".co.za": ("South Africa", "Africa"),
-    ".org.uk": ("United Kingdom", "Europe"),
-    ".ac.uk": ("United Kingdom", "Europe"),
-    ".gov.uk": ("United Kingdom", "Europe"),
-    ".co.in": ("India", "Asia"),
-    ".com.tr": ("Turkey", "Middle East"),
-    ".co.kr": ("South Korea", "Asia"),
-    ".uk": ("United Kingdom", "Europe"),
-    ".co.uk": ("United Kingdom", "Europe"),
-    ".gov.uk": ("United Kingdom", "Europe"),
-    ".de": ("Germany", "Europe"),
-    ".fr": ("France", "Europe"),
-    ".ca": ("Canada", "North America"),
-    ".us": ("United States", "North America"),
+# Where we knowingly disagree with Wikidata, or supplement it.
+#
+# This was a 73-entry hand-written table asserting which country owns which
+# suffix. `tld_geography.py` now imports that from Wikidata (P78, CC0), which
+# reproduces 68 of those 73 rows exactly. Only the five below survive, and each
+# one states WHY -- an override you cannot justify in a sentence belongs
+# upstream on the Wikidata item, where it is CC0 and everyone benefits.
+#
+# These win every conflict with the import.
+TLD_GEOGRAPHY_OVERRIDES: dict[str, tuple[str, str]] = {
+    # -- Vocabulary. Wikidata's LABEL is not this tool's country vocabulary.
+    # Q148's English label is "People's Republic of China", while REGION_MAP,
+    # MBFC's country field and every publisher resolved through P17 say
+    # "China". Importing the label would put .cn sources and Wikidata-resolved
+    # Chinese publishers in two different buckets of one distribution --
+    # exactly the collision `backend/analyzer.py` opens by describing.
+    ".cn": ("China", "Asia"),
+    # ISO 3166-1 assigns "NL" to the Kingdom of the Netherlands, so the import
+    # rule (a ccTLD belongs to the holder of the matching ISO code) is right
+    # and still unusable: P17 on a Dutch publisher resolves to Q55,
+    # "Netherlands". Same collision, opposite cause. Denmark needs no override
+    # -- ISO assigns "DK" to Denmark itself, not to the Kingdom.
+    ".nl": ("Netherlands", "Europe"),
+
+    # -- Facts Wikidata does not model as claims. These are US-only
+    # administrative TLDs; .gov carries P17 on its own item but .edu and .mil
+    # carry no country claim anywhere, so all three are stated here rather
+    # than adding a query path that recovers one of them.
     ".gov": ("United States", "North America"),
     ".edu": ("United States", "North America"),
     ".mil": ("United States", "North America"),
-    ".au": ("Australia", "Oceania"),
-    ".jp": ("Japan", "Asia"),
-    ".cn": ("China", "Asia"),
-    ".in": ("India", "Asia"),
-    ".br": ("Brazil", "South America"),
-    ".mx": ("Mexico", "North America"),
-    ".ru": ("Russia", "Europe"),
-    ".it": ("Italy", "Europe"),
-    ".es": ("Spain", "Europe"),
-    ".nl": ("Netherlands", "Europe"),
-    ".se": ("Sweden", "Europe"),
-    ".no": ("Norway", "Europe"),
-    ".fi": ("Finland", "Europe"),
-    ".pl": ("Poland", "Europe"),
-    ".ua": ("Ukraine", "Europe"),
-    ".za": ("South Africa", "Africa"),
-    ".kr": ("South Korea", "Asia"),
-    ".tw": ("Taiwan", "Asia"),
-    ".sg": ("Singapore", "Asia"),
-    ".hk": ("Hong Kong", "Asia"),
-    ".il": ("Israel", "Middle East"),
-    ".ae": ("United Arab Emirates", "Middle East"),
-    ".sa": ("Saudi Arabia", "Middle East"),
-    ".eg": ("Egypt", "Africa"),
-    ".ng": ("Nigeria", "Africa"),
-    ".ke": ("Kenya", "Africa"),
-    ".nz": ("New Zealand", "Oceania"),
-    ".ie": ("Ireland", "Europe"),
-    ".ch": ("Switzerland", "Europe"),
-    ".at": ("Austria", "Europe"),
-    ".be": ("Belgium", "Europe"),
-    ".me": ("Montenegro", "Europe"),
-    ".dk": ("Denmark", "Europe"),
-    ".gr": ("Greece", "Europe"),
-    ".pt": ("Portugal", "Europe"),
-    ".tr": ("Turkey", "Middle East"),
-    ".my": ("Malaysia", "Asia"),
-    ".th": ("Thailand", "Asia"),
-    ".vn": ("Vietnam", "Asia"),
-    ".id": ("Indonesia", "Asia"),
-    ".ph": ("Philippines", "Asia"),
-    ".pk": ("Pakistan", "Asia"),
-    ".ar": ("Argentina", "South America"),
-    ".co": ("Colombia", "South America"),
-    ".cl": ("Chile", "South America"),
-    ".pe": ("Peru", "South America"),
-    ".ve": ("Venezuela", "South America"),
 }
 
 # Multilingual Name Gender Database
